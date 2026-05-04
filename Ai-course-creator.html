@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScaleSync: Personalized AI Education - Strategic Blueprint</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f4f6fb;
+            color: #1a1f36;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #0b1c3f, #1f3a6e);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .tab-button {
+            flex: 1 1 auto;
+            padding: 16px 12px;
+            background: #f8f9fc;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.2s;
+            font-size: 0.9em;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        .tab-button:hover {
+            background: #eef2f9;
+            color: #1f3a6e;
+        }
+        .tab-button.active {
+            background: white;
+            color: #0b1c3f;
+            border-bottom: 3px solid #2c5cc5;
+        }
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #0b1c3f;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-left: 5px solid #2c5cc5;
+            padding-left: 20px;
+        }
+        h3 {
+            color: #1f3a6e;
+            margin: 25px 0 15px;
+            font-size: 1.4em;
+        }
+        h4 {
+            color: #2c5cc5;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .card {
+            background: #f8fafd;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f1f5f9;
+            color: #0b1c3f;
+            font-weight: 700;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            background: #e0e7ff;
+            color: #2c5cc5;
+        }
+        .badge.green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            background: conic-gradient(#2c5cc5 0deg 338deg, #e0e7ff 338deg 360deg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: 800;
+            color: #0b1c3f;
+            margin: 20px auto;
+            position: relative;
+        }
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+        }
+        .score-circle span {
+            position: relative;
+            z-index: 1;
+        }
+        .flex-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        hr {
+            margin: 30px 0;
+            border: 0.5px solid #e2e8f0;
+        }
+        @media (max-width: 768px) {
+            .tab-button {
+                font-size: 0.8em;
+                padding: 12px 6px;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 ScaleSync</h1>
+        <p>Personalized, Adaptive AI Education for the Globe — From Student to Professional</p>
+        <p style="font-size:0.9em; margin-top:10px;">Market Research · Competitive Analysis · Course Blueprint · Agentic AI Integration</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabContainer">
+        <button class="tab-button active" onclick="openTab(event, 'tab1')">📊 Executive Summary</button>
+        <button class="tab-button" onclick="openTab(event, 'tab2')">🌍 Global Creators</button>
+        <button class="tab-button" onclick="openTab(event, 'tab3')">🇮🇳 India Creators</button>
+        <button class="tab-button" onclick="openTab(event, 'tab4')">🎓 University Courses</button>
+        <button class="tab-button" onclick="openTab(event, 'tab5')">💰 Pricing & Validation</button>
+        <button class="tab-button" onclick="openTab(event, 'tab6')">🤖 Agentic AI & Roadmap</button>
+        <button class="tab-button" onclick="openTab(event, 'tab7')">📚 Master Course Blueprint</button>
+        <button class="tab-button" onclick="openTab(event, 'tab8')">📋 Onboarding MCQ</button>
+    </div>
+
+    <!-- Tab 1: Executive Summary -->
+    <div id="tab1" class="tab-content active">
+        <h2>📊 Executive Summary</h2>
+        <p>ScaleSync is a revolutionary AI education platform that dynamically personalizes every aspect of a learner's journey — from curriculum depth to hands-on projects and even the language of instruction — based on an intelligent onboarding assessment. The goal: empower every individual, regardless of background, to master AI through practical, portfolio-building experiences.</p>
+        
+        <h3>The Market Reality</h3>
+        <div class="flex-grid">
+            <div class="card"><strong>India's GenAI Enrollments (2025)</strong><br>3.6 Million — highest globally</div>
+            <div class="card"><strong>Skills Proficiency Rank</strong><br>89th out of 109 nations</div>
+            <div class="card"><strong>AI-Ready Youth</strong><br>Only 1 in 5</div>
+            <div class="card"><strong>Market Growth (CAGR)</strong><br>26-32%, $2.06B by 2030</div>
+        </div>
+        <p><strong>The Gap:</strong> High interest, low practical proficiency. Existing courses are one-size-fits-all, leaving 80% of learners underserved.</p>
+        <p><strong>ScaleSync's Solution:</strong> An AI-driven engine that curates a personalized learning path, adjusting theory/practical ratios, use-case projects, and tool complexity to match each learner's profile.</p>
+    </div>
+
+    <!-- Tab 2: Global Creators -->
+    <div id="tab2" class="tab-content">
+        <h2>🌍 Global Top 20 AI Education Creators</h2>
+        <p>These influencers and organizations set the benchmark for content structure and engagement.</p>
+        <table>
+            <tr><th>Creator</th><th>Key Content / Courses</th><th>Platforms</th><th>Target Audience</th></tr>
+            <tr><td>Andrew Ng</td><td>Deep Learning Spec., AI For Everyone</td><td>Coursera, DeepLearning.AI</td><td>All levels, incl. business</td></tr>
+            <tr><td>Andrej Karpathy</td><td>Neural Networks: Zero to Hero</td><td>YouTube, X</td><td>Technical builders</td></tr>
+            <tr><td>Yann LeCun</td><td>Fundamental AI research insights</td><td>X, LinkedIn</td><td>Researchers, academics</td></tr>
+            <tr><td>Fei-Fei Li</td><td>AI ethics, computer vision</td><td>X, Academic</td><td>Ethicists, students</td></tr>
+            <tr><td>Jim Fan</td><td>AI agents, robotics, gaming</td><td>LinkedIn, X</td><td>Tech professionals</td></tr>
+            <tr><td>Demis Hassabis</td><td>Cutting-edge AI research</td><td>X, conferences</td><td>Industry leaders</td></tr>
+            <tr><td>Allie K. Miller</td><td>GenAI go-to-market strategy</td><td>LinkedIn</td><td>Business pros</td></tr>
+            <tr><td>Siraj Raval</td><td>Fast-paced project tutorials</td><td>YouTube</td><td>Aspiring developers</td></tr>
+            <tr><td>Two Minute Papers</td><td>Digestible research breakdowns</td><td>YouTube</td><td>Enthusiasts</td></tr>
+            <tr><td>Tina Huang</td><td>AI career progression</td><td>YouTube</td><td>Job seekers</td></tr>
+            <tr><td>Matt Wolfe</td><td>AI tools & workflows</td><td>YouTube</td><td>Non-technical users</td></tr>
+            <tr><td>AI Explained</td><td>In-depth technical concepts</td><td>YouTube</td><td>Technical learners</td></tr>
+            <tr><td>DeepLearning.AI</td><td>Official courses & talks</td><td>LinkedIn, YouTube</td><td>Wide range</td></tr>
+            <tr><td>Rene Remsik</td><td>AI for business owners</td><td>LinkedIn, YouTube</td><td>Entrepreneurs</td></tr>
+            <tr><td>Noelle Russell</td><td>AI leadership & strategy</td><td>LinkedIn</td><td>Executives</td></tr>
+            <tr><td>Alex Banks</td><td>AI operations automation</td><td>LinkedIn</td><td>Business pros</td></tr>
+            <tr><td>Dwarkesh Patel</td><td>Researcher interviews</td><td>YouTube, Podcasts</td><td>Technical audience</td></tr>
+            <tr><td>Wes Roth</td><td>AI news & tools</td><td>YouTube</td><td>General enthusiasts</td></tr>
+            <tr><td>Skill Leap AI</td><td>Practical skills for non-techies</td><td>YouTube</td><td>Beginners</td></tr>
+            <tr><td>Pooja Jain</td><td>AI for business growth</td><td>LinkedIn</td><td>Entrepreneurs</td></tr>
+        </table>
+        <p><strong>Observation:</strong> Content ranges from deep code-first to broad business-first, but none dynamically adapt to individual learner needs.</p>
+    </div>
+
+    <!-- Tab 3: India Creators -->
+    <div id="tab3" class="tab-content">
+        <h2>🇮🇳 India's Top 20 AI Education Creators & Institutes</h2>
+        <table>
+            <tr><th>Creator / Institute</th><th>Notable Offering</th><th>Platform</th><th>Target Audience</th></tr>
+            <tr><td>Dhruv Rathee / AI Fiesta</td><td>AI Masterclass for masses</td><td>YouTube, App</td><td>Hindi-speaking mass audience</td></tr>
+            <tr><td>WsCube Tech</td><td>Vernacular tech education</td><td>YouTube (4M+)</td><td>Tier-2/3 students</td></tr>
+            <tr><td>Rishi Jain</td><td>Corporate AI training</td><td>Workshops, Instagram</td><td>Working professionals</td></tr>
+            <tr><td>Parikshit Khanna</td><td>Practical AI & digital marketing</td><td>Corporate, Website</td><td>Corporate clients</td></tr>
+            <tr><td>Abhinab Das</td><td>Finance & tech career ecosystem</td><td>YouTube, Instagram</td><td>Finance professionals</td></tr>
+            <tr><td>Technical Yogi</td><td>Tech tutorials in Hindi</td><td>YouTube</td><td>Aspiring creators</td></tr>
+            <tr><td>Apna College (Shradha)</td><td>DSA & AI foundation for beginners</td><td>YouTube (5M+)</td><td>College students</td></tr>
+            <tr><td>Love Babbar</td><td>Placement-focused coding</td><td>YouTube</td><td>Engineering students</td></tr>
+            <tr><td>CodeWithHarry</td><td>Python, AI/ML tutorials in Hindi</td><td>YouTube</td><td>Vernacular beginners</td></tr>
+            <tr><td>Krish Naik</td><td>Data science job preparation</td><td>YouTube</td><td>Aspiring data scientists</td></tr>
+            <tr><td>CampusX (Nitish)</td><td>In-depth free ML/DL courses</td><td>YouTube, Discord</td><td>Serious learners</td></tr>
+            <tr><td>Siddhardhan</td><td>Deep learning, CV, NLP</td><td>YouTube</td><td>Graduate students</td></tr>
+            <tr><td>DataMites</td><td>Affordable AI certifications</td><td>Online/Hybrid</td><td>Career starters</td></tr>
+            <tr><td>upGrad / IIITB</td><td>Advanced Certification AI/ML</td><td>Online</td><td>Working professionals</td></tr>
+            <tr><td>Scaler (InterviewBit)</td><td>Intensive top-tech job program</td><td>Online/Hybrid</td><td>Career aspirants</td></tr>
+            <tr><td>Simplilearn</td><td>IIT/Corporate partner courses</td><td>Online</td><td>Working professionals</td></tr>
+            <tr><td>Great Learning</td><td>Free beginner + paid programs</td><td>Online</td><td>Students, beginners</td></tr>
+            <tr><td>Imarticus / KPMG</td><td>AI project management (9.2/10)</td><td>Online</td><td>Managers, analysts</td></tr>
+            <tr><td>ExcelR</td><td>Hands-on classroom training</td><td>Classroom/Online</td><td>Students, pros</td></tr>
+            <tr><td>Madhukar Dwivedi</td><td>AI concepts coding in Hindi</td><td>YouTube</td><td>Hindi-speaking engineers</td></tr>
+        </table>
+        <p><strong>Gap:</strong> Indian market swings between mass vernacular and premium career programs, missing adaptable, mid-tier personalization.</p>
+    </div>
+
+    <!-- Tab 4: University Courses -->
+    <div id="tab4" class="tab-content">
+        <h2>🎓 Top University & Organization Courses</h2>
+        <table>
+            <tr><th>Institution</th><th>Course</th><th>Structure & Highlights</th><th>Practical Approach</th></tr>
+            <tr><td>Harvard</td><td>CS50’s Introduction to AI with Python</td><td>Graph search, optimization, ML, LLMs</td><td>Weekly Python projects</td></tr>
+            <tr><td>Harvard</td><td>Data Science & AI Principles</td><td>No-code, conceptual; business focus</td><td>Case studies, no math</td></tr>
+            <tr><td>MIT</td><td>Artificial Intelligence (6.034)</td><td>Knowledge representation, reasoning</td><td>Theoretical problem sets</td></tr>
+            <tr><td>MIT</td><td>Intro to Deep Learning (6.S191)</td><td>Neural nets, transformers, diffusion</td><td>Hands-on labs, updated 2025</td></tr>
+            <tr><td>MIT</td><td>Driving Innovation with GenAI</td><td>Industry cases, GenAI tools</td><td>6-week practical projects</td></tr>
+            <tr><td>Stanford</td><td>CS229: Machine Learning</td><td>Broad ML fundamentals, rigorous math</td><td>Problem sets, theory</td></tr>
+            <tr><td>Johns Hopkins</td><td>Creating AI-Enabled Systems</td><td>Full AI lifecycle: tabular, CV, NLP</td><td>Module-based pipeline exercises</td></tr>
+        </table>
+        <p><strong>Insight:</strong> Top programs offer separate tracks for technical/non-technical, which validates our adaptive multi-track approach.</p>
+    </div>
+
+    <!-- Tab 5: Pricing & Validation -->
+    <div id="tab5" class="tab-content">
+        <h2>💰 Competitor Pricing & Market Validation</h2>
+        <h3>Pricing Tiers</h3>
+        <table>
+            <tr><th>Price Tier</th><th>Range</th><th>Examples</th><th>Rating</th></tr>
+            <tr><td>Free - $100</td><td>₹0 – ₹8,000</td><td>Coursera, edX, fast.ai</td><td>4.0 – 4.5</td></tr>
+            <tr><td>Premium Professional</td><td>$300 – $2,000</td><td>DeepLearning.AI, Udacity</td><td>4.5 – 4.8</td></tr>
+            <tr><td>Bootcamp / Degree</td><td>$1,500 – $12,000+</td><td>upGrad, Springboard</td><td>4.0 – 4.7</td></tr>
+        </table>
+        <p>ScaleSync's personalized value positions it in the <strong>Premium Professional</strong> tier, with potential to command higher fees due to unmatched customization.</p>
+
+        <h3>🔍 Gap Analysis: The 5 Core Market Gaps</h3>
+        <ol>
+            <li><strong>One-Size-Fits-All Trap</strong> — No dynamic adaptation to background.</li>
+            <li><strong>"AI for Everyone" Shortfall</strong> — Too generic, no role-specific depth.</li>
+            <li><strong>Jargon Gap</strong> — No translation between layman and technical language.</li>
+            <li><strong>Static Content</strong> — Courses not updated with fast-moving AI tools.</li>
+            <li><strong>Contextual Vacuum</strong> — Projects unrelated to learner's industry.</li>
+        </ol>
+
+        <div class="score-circle"><span>94</span></div>
+        <p style="text-align:center; font-weight:bold;">ScaleSync Idea Score: 94/100</p>
+        <table>
+            <tr><th>Criteria</th><th>Score</th><th>Reason</th></tr>
+            <tr><td>Market Need</td><td>100</td><td>Huge enrollment-proficiency gap</td></tr>
+            <tr><td>Differentiation</td><td>100</td><td>Dynamic, need-based content adaptation is groundbreaking</td></tr>
+            <tr><td>Scalability</td><td>90</td><td>AI automation engine highly scalable</td></tr>
+            <tr><td>Monetization</td><td>95</td><td>Premium pricing justified by unique value</td></tr>
+            <tr><td>Execution Risk</td><td>85</td><td>Complex adaptive engine build required</td></tr>
+        </table>
+    </div>
+
+    <!-- Tab 6: Agentic AI & Roadmap -->
+    <div id="tab6" class="tab-content">
+        <h2>🤖 Agentic AI Integration & Strategic Roadmap</h2>
+        <p>Agentic AI (LangChain, CrewAI, AutoGPT, Copilot Studio) is woven throughout the curriculum. Learners build functional agents for real-world tasks, directly creating a portfolio of deployed tools.</p>
+        <h3>Agentic Modules (Integrated Across Tracks)</h3>
+        <ul>
+            <li><strong>Agents 101:</strong> Memory, tools, planning, action loops</li>
+            <li><strong>No-Code Agent Building:</strong> Relevance AI, AgentGPT, Copilot Studio</li>
+            <li><strong>Code-First Frameworks:</strong> LangChain, CrewAI, AutoGen, OpenAI Assistants</li>
+            <li><strong>Multi-Agent Systems:</strong> Designing collaborative agent teams</li>
+            <li><strong>RAG & Tool Use:</strong> Knowledge bases + API integration</li>
+            <li><strong>Deployment:</strong> From Colab to Streamlit, Gradio, cloud</li>
+        </ul>
+
+        <h3>🗺️ Three-Phase Roadmap</h3>
+        <div class="card">
+            <h4>Phase 1 (Months 1-3): MVP</h4>
+            <p>Launch with one persona (e.g., Non-technical CA) and two agentic modules. Prove the adaptive engine can generate tailored Colab notebooks.</p>
+        </div>
+        <div class="card">
+            <h4>Phase 2 (Months 4-9): Full Persona Expansion</h4>
+            <p>Build Capstone Project Generator, Portfolio Card, all agentic tracks, and tooling integrations.</p>
+        </div>
+        <div class="card">
+            <h4>Phase 3 (Months 9-18+): Ecosystem</h4>
+            <p>Agent Marketplace where users share/sell agents; Live Office Hours; enterprise B2B subscriptions.</p>
+        </div>
+    </div>
+
+    <!-- Tab 7: Master Course Blueprint -->
+    <div id="tab7" class="tab-content">
+        <h2>📚 Master Course Blueprint (80% Practical)</h2>
+        <p>Our curriculum combines the best of Academic, Practitioner, and Business models into a single, adaptive framework. Every learner begins with a tangible project, taught in a "Top-Down" style borrowed from Karpathy/fast.ai.</p>
+        
+        <h3>Phase 1: AI Fundamentals & “Vibe Building” (1-2 weeks, 10/90 theory/practical)</h3>
+        <ul>
+            <li>Module 1.1: "Your First Day" — Build a live portfolio project</li>
+            <li>Module 1.2: Core Concepts Explained (tailored analogies)</li>
+            <li>Module 1.3: Prompt Engineering (Chain-of-Thought, etc.)</li>
+            <li>Module 1.4: AI Toolbelt (tools, agents survey)</li>
+        </ul>
+        
+        <h3>Phase 2: Core Machine & Deep Learning (3-5 weeks, 20/80)</h3>
+        <ul>
+            <li>Python, NumPy/Pandas, Data Viz</li>
+            <li>Classical ML (Regression, Trees, Clustering)</li>
+            <li>Neural Networks (MLP, CNN, RNN/LSTM)</li>
+            <li>Optimization & hyperparameter tuning</li>
+        </ul>
+        
+        <h3>Phase 3: The Agentic & Generative AI Lab (4-6 weeks, 25/75)</h3>
+        <ul>
+            <li>Transformers (GPT, BERT)</li>
+            <li>Diffusion Models (Stable Diffusion)</li>
+            <li>No-Code Agents (Zapier, Dify)</li>
+            <li>LangChain, RAG, Multimodal AI</li>
+        </ul>
+        
+        <h3>Phase 4: Capstone Portfolio Project (1-2 weeks, 0/100)</h3>
+        <p>Industry-specific, auto-generated project brief. Output: a live deployed agent or app, packaged into a shareable "Portfolio Card" with video pitch.</p>
+        
+        <h4>Adaptive Mechanics (Engine Adjusts Per Persona)</h4>
+        <ul>
+            <li><strong>Code Complexity:</strong> scikit-learn → PyTorch/TensorFlow</li>
+            <li><strong>Project Templates:</strong> 20+ industry data scenarios (CA, HR, Marketing, etc.)</li>
+            <li><strong>Tool Selection:</strong> No-code (Dify) ⇄ Full-code (LangChain, Colab)</li>
+            <li><strong>Language:</strong> Jargon-heavy technical terms ↔ Everyday analogies</li>
+        </ul>
+    </div>
+
+    <!-- Tab 8: Onboarding MCQ -->
+    <div id="tab8" class="tab-content">
+        <h2>📋 Intelligent Onboarding MCQ Design</h2>
+        <p>The personalized journey begins with a 9-question assessment. These questions determine the user's persona, learning path, and dynamic course generation.</p>
+        
+        <table>
+            <tr><th>#</th><th>Question</th><th>Options (Persona Signals)</th></tr>
+            <tr><td>1</td><td>Which best describes you?</td><td>Student / Working Professional / Entrepreneur / Career Changer / Curious Learner</td></tr>
+            <tr><td>2</td><td>How would you rate your programming ability?</td><td>None / Basic Scripting / Proficient / Expert</td></tr>
+            <tr><td>3</td><td>In which industry do you work/aspire?</td><td>Healthcare / Finance-CA / Marketing / IT-Software / Education / Other</td></tr>
+            <tr><td>4</td><td>What is your main goal for learning AI?</td><td>Automate Tasks / Career Switch / Enhance Skills / Build a Product</td></tr>
+            <tr><td>5</td><td>Preferred learning style?</td><td>Hands-on Projects / Conceptual Theory / Case Studies / Interactive Quizzes</td></tr>
+            <tr><td>6</td><td>Which task do you dread most?</td><td>Summarizing docs / Drafting repetitive emails / Data entry / Scheduling / Just understand AI</td></tr>
+            <tr><td>7</td><td>What do you want to build with AI?</td><td>Simple chatbot / Workflow automation / Team of agents / Just use tools</td></tr>
+            <tr><td>8</td><td>How important is a portfolio to show recruiters?</td><td>Scale 1-5</td></tr>
+            <tr><td>9</td><td>Preferred tool environment?</td><td>Drag-and-drop No-code / Pre-written code to tweak / Code from scratch / Not sure</td></tr>
+        </table>
+        <p><strong>Outcome:</strong> The AI engine selects the appropriate track (Technical, Non-Technical, Applied), swaps projects and language, and assembles a unique course that evolves with the learner.</p>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:#475569; margin-top:20px;">© ScaleSync Strategy Blueprint — Confidential. Prepared for board & team alignment. May 2026.</p>
+</div>
+
+<script>
+    function openTab(evt, tabId) {
+        var i, tabcontent, tabbuttons;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tabbuttons = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tabbuttons.length; i++) {
+            tabbuttons[i].classList.remove("active");
+        }
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+</body>
+</html>
