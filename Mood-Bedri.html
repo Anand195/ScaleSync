@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScaleSync — Moodabidri College Pitch Decks 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0e;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #1e2330;
+    --accent: #f4a024;
+    --accent2: #3b82f6;
+    --accent3: #22c55e;
+    --red: #ef4444;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --muted2: #9ca3af;
+    --hot: #f4a024;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ---- HEADER ---- */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.3px; }
+  .logo span { color: var(--accent); }
+  .header-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 4px;
+    letter-spacing: .05em;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 72px 40px 56px;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-kicker::before { content:''; display:block; width:28px; height:1px; background:var(--accent); }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -.03em;
+    margin-bottom: 20px;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    color: var(--muted2); font-size: 15px; max-width: 560px;
+    line-height: 1.7; margin-bottom: 40px;
+  }
+  .stats-row {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 24px;
+    min-width: 110px;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); }
+
+  /* ---- SECTION TITLE ---- */
+  .section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 40px 64px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 6px;
+    padding-top: 4px;
+  }
+  .section-title span { color: var(--accent); }
+  .section-divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 24px 0 32px;
+  }
+
+  /* ---- MARKET INTEL ---- */
+  .intel-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-bottom: 32px;
+  }
+  @media (max-width: 700px) { .intel-grid { grid-template-columns: 1fr; } }
+  .intel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .intel-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent); margin-bottom: 12px;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .intel-card ul { list-style: none; }
+  .intel-card ul li {
+    padding: 5px 0; font-size: 13.5px;
+    color: var(--muted2); border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .intel-card ul li:last-child { border-bottom: none; }
+  .intel-card ul li::before { content: '›'; color: var(--accent); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+  /* ---- SEQUENCE TIMELINE ---- */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  @media (max-width: 800px) { .timeline { grid-template-columns: 1fr; } }
+  .tl-step {
+    padding: 22px 20px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .tl-step:last-child { border-right: none; }
+  .tl-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: .08em; margin-bottom: 8px;
+  }
+  .tl-action {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tl-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ---- PRIORITY TABLE ---- */
+  .priority-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    margin-bottom: 48px;
+  }
+  .priority-table thead th {
+    background: var(--surface2);
+    padding: 13px 16px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: .07em;
+    color: var(--muted); font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .priority-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .priority-table tbody tr:last-child { border-bottom: none; }
+  .priority-table tbody tr:hover { background: var(--surface2); }
+  .priority-table td {
+    padding: 13px 16px;
+    vertical-align: top;
+    color: var(--muted2);
+  }
+  .priority-table td:first-child { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .priority-table td:nth-child(2) { color: var(--text); font-weight: 500; }
+  .score-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+  }
+  .score-hot { color: var(--accent); }
+  .score-med { color: var(--accent2); }
+
+  /* ---- LEAD CARD ---- */
+  .lead-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+  .lead-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .lead-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 6px; letter-spacing: .06em;
+  }
+  .lead-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    letter-spacing: -.02em; line-height: 1.1;
+    margin-bottom: 5px;
+  }
+  .lead-sub { font-size: 13px; color: var(--muted2); }
+  .score-pill {
+    background: rgba(244,160,36,.12);
+    border: 1px solid rgba(244,160,36,.3);
+    border-radius: 8px;
+    padding: 10px 18px; text-align: center;
+    flex-shrink: 0;
+  }
+  .score-pill .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px; font-weight: 800; color: var(--accent);
+    line-height: 1;
+  }
+  .score-pill .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .score-pill.med { background: rgba(59,130,246,.1); border-color: rgba(59,130,246,.3); }
+  .score-pill.med .val { color: var(--accent2); }
+
+  .lead-body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+  }
+  @media (max-width: 720px) { .lead-body { grid-template-columns: 1fr; } }
+
+  .lead-info {
+    padding: 22px 24px;
+    border-right: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .info-row {
+    display: flex; flex-direction: column;
+    gap: 1px; margin-bottom: 14px;
+  }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .info-val { font-size: 13px; color: var(--muted2); word-break: break-all; }
+  .info-val a { color: var(--accent2); text-decoration: none; }
+  .info-val a:hover { text-decoration: underline; }
+
+  .lead-content { padding: 24px 28px; }
+
+  /* intel profile */
+  .intel-profile {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-bottom: 28px;
+  }
+  .ip-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .ip-key { font-size: 11px; color: var(--muted); margin-bottom: 3px; font-family: 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .ip-val { font-size: 13px; color: var(--muted2); line-height: 1.45; }
+  .ip-val.hot { color: var(--accent); }
+  .ip-val.warn { color: #f87171; }
+
+  /* tabs */
+  .tabs { margin-bottom: 0; }
+  .tab-btns {
+    display: flex; gap: 4px; margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: .07em;
+    padding: 7px 14px; border-radius: 6px;
+    cursor: pointer; transition: all .15s;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--muted); }
+  .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* outreach content */
+  .channel-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--text); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .channel-icon { font-size: 14px; }
+  .variant-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: .08em; background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 4px;
+    margin-bottom: 10px; display: inline-block;
+  }
+  .subject-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent2);
+    background: rgba(59,130,246,.08);
+    border: 1px solid rgba(59,130,246,.2);
+    border-radius: 6px;
+    padding: 8px 12px; margin-bottom: 12px;
+  }
+  .subject-line .lbl { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+  .message-body {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    color: var(--muted2);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .phone-script {
+    background: rgba(244,160,36,.05);
+    border: 1px solid rgba(244,160,36,.2);
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-size: 13.5px; color: var(--muted2);
+    line-height: 1.7; white-space: pre-wrap;
+    margin-bottom: 20px;
+  }
+  .script-note {
+    font-size: 11px; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .04em; margin-bottom: 10px;
+  }
+
+  /* objections */
+  .objections { margin-top: 8px; }
+  .obj-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .obj-q {
+    padding: 12px 16px;
+    font-size: 13.5px; color: var(--text);
+    font-weight: 500; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px;
+  }
+  .obj-q::after { content: '+'; color: var(--muted); font-size: 16px; flex-shrink: 0; }
+  .obj-item.open .obj-q::after { content: '−'; color: var(--accent); }
+  .obj-a {
+    display: none;
+    padding: 0 16px 14px;
+    font-size: 13px; color: var(--muted2);
+    line-height: 1.65;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .obj-item.open .obj-a { display: block; }
+
+  /* separator between variant blocks */
+  .variant-sep {
+    border: none; border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: .05em;
+  }
+  footer a { color: var(--muted2); text-decoration: none; }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .hero, .section { padding-left: 20px; padding-right: 20px; }
+    .site-header { padding: 14px 20px; }
+    .lead-body { grid-template-columns: 1fr; }
+    .lead-info { border-right: none; border-bottom: 1px solid var(--border); }
+    .intel-profile { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .tl-step { border-right: none; border-bottom: 1px solid var(--border); }
+    .tl-step:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">⚡ Scale<span>Sync</span> — AI Automation Agency</div>
+  <div class="header-tag">Moodabidri College Pitch Decks 2026 · Internal Use Only</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">Internal Sales Intelligence</div>
+  <h1>Moodabidri<br>College <em>Pitch Decks</em></h1>
+  <p class="hero-sub">4 verified college leads in Moodabidri, Karnataka — full pitch decks with Email, Phone, and LinkedIn outreach (A/B variants) for AI Workshop sales. Priority-ranked by Intel Score. May 2026.</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">College Leads</div></div>
+    <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">Channels</div></div>
+    <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Variants Each</div></div>
+    <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Score 7+ Leads</div></div>
+  </div>
+</div>
+
+<!-- MARKET INTEL -->
+<div class="section">
+  <div class="section-title">Outreach Strategy — <span>Moodabidri</span></div>
+  <p style="color:var(--muted2); font-size:13.5px; margin-bottom:20px;">Market intelligence and sequence before first contact</p>
+  <div class="section-divider"></div>
+
+  <div class="intel-grid">
+    <div class="intel-card">
+      <h4>What These Colleges Care About</h4>
+      <ul>
+        <li>MITE is autonomous + NAAC/NBA accredited — they buy quality training as accreditation evidence and have Siemens/UiPath/Infosys MoUs as precedent</li>
+        <li>AIET is the Alva's group flagship engineering campus — Dr. Mohan Alva runs a 20+ institution empire; one yes can open doors across the group</li>
+        <li>YIT is actively hiring CS/IT/AIML faculty and investing in T&P — they are building placement credibility and will pay for differentiation</li>
+        <li>Alva's College (arts/science) has 28 UG + 21 PG programs — BCA and MCA students are the AI automation sweet spot here</li>
+        <li>Moodabidri is Jain-majority, education-oriented town — institutions here value reputation and student outcomes over cost-cutting</li>
+      </ul>
+    </div>
+    <div class="intel-card">
+      <h4>Tone Rules for This Market</h4>
+      <ul>
+        <li>"Mangalore-Moodabidri corridor is Karnataka's emerging tech education belt" — frame this to principals</li>
+        <li>MITE and AIET are VTU-affiliated and NBA-conscious — MoU documentation and accreditation evidence angle is the strongest hook</li>
+        <li>Placement outcome framing works for all 4 — every private college in this region is fighting to improve placement stats</li>
+        <li>YIT is T&P-focused right now — position the workshop as T&P's win, not department's event</li>
+        <li>Alva's group institutions respect Dr. Mohan Alva's name — if AIET is warm, use that reference when approaching Alva's College</li>
+        <li>Best outreach window: August–October (post-monsoon) and January–March; avoid April–May exam season</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Priority Table -->
+  <div class="section-title" style="margin-bottom:20px;">Priority Ranking</div>
+  <table class="priority-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>College</th>
+        <th>Score</th>
+        <th>Why</th>
+        <th>Entry Point</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>MITE</td>
+        <td><span class="score-badge score-hot">7.5 🔥</span></td>
+        <td style="color:var(--muted2)">Autonomous, NAAC+NBA, active LI, Siemens/UiPath/Infosys MoUs, AI/ML program, frequent paid workshop buyer profile</td>
+        <td style="color:var(--muted2)">Principal / T&P / Innovation Cell</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>AIET (Alva's)</td>
+        <td><span class="score-badge score-hot">7.0 🔥</span></td>
+        <td style="color:var(--muted2)">NBA-accredited CSE/ECE; Alva's group brand; principal F. Peter Fernandes; group scale play possible</td>
+        <td style="color:var(--muted2)">Principal directly / Innovation Cell</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>Yenepoya IT (YIT)</td>
+        <td><span class="score-badge score-med">6.5</span></td>
+        <td style="color:var(--muted2)">VTU-affiliated, active LI, AIML/CS/IT programs, T&P Cell actively building; open to industry training partners</td>
+        <td style="color:var(--muted2)">T&P Head / HOD CS-IT</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>Alva's College</td>
+        <td><span class="score-badge score-med">6.0</span></td>
+        <td style="color:var(--muted2)">28 UG + 21 PG programs; BCA/MCA/Management students ideal target; Mangalore University top ranker; uses AIET as warm-up reference</td>
+        <td style="color:var(--muted2)">Principal / Training & Placement Cell</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Outreach Sequence -->
+  <div class="section-title" style="margin-bottom:20px;">Recommended Outreach Sequence <span>(Per Lead)</span></div>
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-day">Day 1</div>
+      <div class="tl-action">Send Email — Variant A</div>
+      <div class="tl-desc">Personal subject line. Reference campus activity or LI post. No attachments.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-day">Day 3</div>
+      <div class="tl-action">LinkedIn Connection</div>
+      <div class="tl-desc">Short note: "Sent an email about an AI workshop partnership for your students." No pitch yet.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-day">Day 5</div>
+      <div class="tl-action">Phone Call</div>
+      <div class="tl-desc">If no reply. Reference email. Under 90 seconds. Goal = 15-min call, not a sale.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-day">Day 8</div>
+      <div class="tl-action">LinkedIn Message</div>
+      <div class="tl-desc">Soft follow-up. Share one stat on student AI skill gap. Ask a question.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-day">Day 14</div>
+      <div class="tl-action">Email — Variant B</div>
+      <div class="tl-desc">Different angle. Mention free pilot batch offer. Last contact if no response — move on.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== LEAD 01: MITE ====== -->
+<div class="section">
+  <div class="lead-card">
+    <div class="lead-header">
+      <div>
+        <div class="lead-badge">Lead 01 · Score 7.5 🔥 Highest Priority</div>
+        <div class="lead-name">MITE — Mangalore Institute of Technology &amp; Engineering</div>
+        <div class="lead-sub">Principal / T&P / Innovation Cell · Moodabidri, Karnataka</div>
+      </div>
+      <div class="score-pill"><div class="val">7.5</div><div class="lbl">Intel Score</div></div>
+    </div>
+    <div class="lead-body">
+      <div class="lead-info">
+        <div class="info-row"><div class="info-key">Contact</div><div class="info-val">Dr. G.L. Easwara Prasad (Principal) / T&P Head</div></div>
+        <div class="info-row"><div class="info-key">Phone</div><div class="info-val">08258-262695 to 99</div></div>
+        <div class="info-row"><div class="info-key">Email</div><div class="info-val">principal@mite.ac.in</div></div>
+        <div class="info-row"><div class="info-key">Website</div><div class="info-val"><a href="https://mite.ac.in" target="_blank">mite.ac.in</a></div></div>
+        <div class="info-row"><div class="info-key">Type</div><div class="info-val">Private Autonomous (VTU)</div></div>
+        <div class="info-row"><div class="info-key">LinkedIn</div><div class="info-val"><a href="https://in.linkedin.com/company/miteedu" target="_blank">linkedin.com/company/miteedu</a></div></div>
+        <div class="info-row"><div class="info-key">Accreditation</div><div class="info-val">NAAC + NBA (CSE, Mech, Aero, Civil)</div></div>
+      </div>
+      <div class="lead-content">
+
+        <div class="intel-profile">
+          <div class="ip-item"><div class="ip-key">Why Hot</div><div class="ip-val hot">Active LI, NAAC + 4× NBA, AI/ML + Data Science programs, global MoUs with Siemens, UiPath, Infosys CC</div></div>
+          <div class="ip-item"><div class="ip-key">Entry Hook</div><div class="ip-val">Innovation Cell + T&P both have budget; UiPath/Siemens MoU history = they understand paid training partnerships</div></div>
+          <div class="ip-item"><div class="ip-key">Best Angle</div><div class="ip-val">AI/ML program complement — applied n8n/LLM automation on top of their curriculum; NBA documentation bonus</div></div>
+          <div class="ip-item"><div class="ip-key">Scale Play</div><div class="ip-key" style="color:var(--muted2); font-size:13px; text-transform:none; letter-spacing:0;">3000+ students, 180+ faculty — pitch multi-batch semester MoU from Day 1</div></div>
+          <div class="ip-item"><div class="ip-key">Opportunity</div><div class="ip-val">Fastest close in Moodabidri market; anchor reference for rest of DK district</div></div>
+          <div class="ip-item"><div class="ip-key">Watch Out</div><div class="ip-val warn">Autonomous — decisions go through principal + academic committee; push for pilot first to bypass committee</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-btns">
+            <button class="tab-btn active" onclick="switchTab(this,'mite-email')">📧 Email</button>
+            <button class="tab-btn" onclick="switchTab(this,'mite-phone')">📞 Phone</button>
+            <button class="tab-btn" onclick="switchTab(this,'mite-li')">💼 LinkedIn</button>
+            <button class="tab-btn" onclick="switchTab(this,'mite-obj')">🛡 Objections</button>
+          </div>
+
+          <div id="mite-email" class="tab-panel active">
+            <div class="channel-label"><span class="channel-icon">📧</span> Email Outreach — 2 variants, test A first</div>
+            <div class="variant-tag">VARIANT A — AI Program Complement</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>AI Automation Workshop for MITE AI/ML Students — MoU Partnership</div>
+            <div class="message-body">Dear Dr. Easwara Prasad,
+
+I'm Anand from ScaleSync, an AI automation agency based in Ahmedabad.
+
+MITE already runs AI/ML and Computer Science programs with partnerships like Siemens and UiPath — which is exactly why I'm reaching out. Students with strong theory and tool exposure still miss one layer that industry now expects on Day 1: applied LLM deployment, n8n workflow automation, and API integration using real production tools.
+
+Our 2-day workshop fills that gap. Students build 3 working automation projects during the session itself — not assignments, actual deployed pipelines.
+
+What we offer:
+→ 2-day intensive — fits any lab slot, elective, or break week
+→ ₹900/student — MoU-backed, industry certificate included
+→ No faculty prep required — fully delivered by our team
+→ Scalable to any batch size — semester MoU available
+→ NBA documentation: industry collaboration evidence for accreditation records
+
+MITE's track record of strong industry tie-ups and global training partnerships tells me this is familiar territory for you. 15-minute call this week?
+
+— Anand Shrivastava
+ScaleSync AI Automation | scaleyukti.ai</div>
+
+            <hr class="variant-sep">
+
+            <div class="variant-tag">VARIANT B — Placement Differentiator (Day 14)</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>What MITE graduates are missing in automation — and how to fix it in 2 days</div>
+            <div class="message-body">Dear Dr. Easwara Prasad,
+
+Product companies and AI startups hiring in 2026 now filter for practical automation skills — n8n, Make.com, LLM integrations, API pipelines. Most engineering graduates, even from strong AI programs, haven't deployed these tools in a real project context.
+
+We run a 2-day hands-on workshop. Students build real working automations, not coursework. Recruiters at product companies are now shortlisting candidates who can show these projects — it's an active filter, not a nice-to-have.
+
+MITE's placement focus and AI program strength makes this a natural complement. We're offering a free pilot batch of 20 students to evaluate quality before any paid MoU.
+
+Worth a 15-minute call?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="mite-phone" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">📞</span> Phone Script — Day 5 if no email reply, under 90 seconds</div>
+            <div class="script-note">// Target: 08258-262695 to 99 · Goal = 15-min call booking, not a sale</div>
+            <div class="phone-script">[When answered]
+"Hello — could I speak with the principal's office or T&P department at MITE Moodabidri?
+
+I'm Anand from ScaleSync, an AI automation agency. I had sent an email to Dr. Easwara Prasad about a hands-on AI automation workshop partnership for your students.
+
+MITE already has strong AI/ML programs and industry tie-ups with companies like Siemens and UiPath — our workshop is the applied deployment layer that makes those students more hirable. We've been running this at engineering colleges and MITE is our priority for the Moodabidri–Mangalore corridor.
+
+Who is the right person to speak with about industry workshop partnerships — the T&P head or Innovation Cell?
+
+[If they ask more]
+2-day paid workshop — ₹900/student, MoU-backed, fully delivered by our team. NBA documentation included. Or free pilot for 20 students to evaluate first. 15 minutes this week?"</div>
+          </div>
+
+          <div id="mite-li" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">💼</span> LinkedIn Outreach — Connection note + follow-up</div>
+            <div class="variant-tag">CONNECTION NOTE (150 chars)</div>
+            <div class="message-body">Hi, I run AI automation workshops for engineering colleges — sent an email about a MITE partnership. MITE's AI/ML programs and industry MoU track record are a perfect fit. Happy to connect.</div>
+            <div class="variant-tag">FOLLOW-UP MESSAGE (after connect)</div>
+            <div class="message-body">Hi Dr. Easwara Prasad, thanks for connecting. We're ScaleSync — AI automation agency running hands-on workshops at engineering colleges.
+
+MITE already has strong AI/DS curriculum and global industry tie-ups. Our 2-day workshop adds the applied deployment layer: students build real n8n workflows, LLM integrations, and automation pipelines — the exact skills product companies filter for at hiring.
+
+Multi-batch semester MoU available. NBA documentation included. Free pilot to start.
+
+Worth a quick call this week?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="mite-obj" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">🛡</span> Objection Handlers</div>
+            <div class="objections">
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We already have UiPath / Siemens / Infosys partnerships"</div>
+                <div class="obj-a">"Those are exactly the right kinds of partnerships — which is why ScaleSync fits naturally. UiPath and Siemens cover automation tools; we cover LLM-based AI automation and no-code orchestration with n8n and Make.com. Complementary stack, not competing. Two days, real student projects."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"What's the cost?"</div>
+                <div class="obj-a">"₹900/student for 2 days — typically collected as a workshop fee from students, so zero departmental budget hit. Or start with a free pilot of 20 students to validate quality first. MoU and NBA documentation included regardless."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We need academic committee approval"</div>
+                <div class="obj-a">"A free pilot needs zero committee approval — it's an industry visit, not a curriculum change. Once your students demo 3 working automations, you have proof of outcome for the committee. We handle all MoU paperwork after the pilot."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"Send us a proposal"</div>
+                <div class="obj-a">"Will do — 10 minutes to understand your semester schedule and batch size so the proposal fits your calendar exactly. Same-day turnaround after. When are you free this week?"</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"Students already know Python and ML"</div>
+                <div class="obj-a">"That's exactly why this works well here — students with Python/ML background build much more sophisticated automations with n8n and LLM APIs. The workshop is harder and more impactful for technically strong batches like MITE's."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== LEAD 02: AIET ====== -->
+  <div class="lead-card">
+    <div class="lead-header">
+      <div>
+        <div class="lead-badge">Lead 02 · Score 7.0 🔥 High Priority</div>
+        <div class="lead-name">AIET — Alva's Institute of Engineering &amp; Technology</div>
+        <div class="lead-sub">Principal: F. Peter Fernandes · Mijar, Moodabidri, Karnataka</div>
+      </div>
+      <div class="score-pill"><div class="val">7.0</div><div class="lbl">Intel Score</div></div>
+    </div>
+    <div class="lead-body">
+      <div class="lead-info">
+        <div class="info-row"><div class="info-key">Contact</div><div class="info-val">F. Peter Fernandes (Principal)</div></div>
+        <div class="info-row"><div class="info-key">Phone</div><div class="info-val">08258-262724/25 · +91 8050585606</div></div>
+        <div class="info-row"><div class="info-key">Email</div><div class="info-val">principalaiet08@gmail.com</div></div>
+        <div class="info-row"><div class="info-key">Website</div><div class="info-val"><a href="https://aiet.org.in" target="_blank">aiet.org.in</a></div></div>
+        <div class="info-row"><div class="info-key">Type</div><div class="info-val">Private — Alva's Education Foundation (VTU)</div></div>
+        <div class="info-row"><div class="info-key">Facebook</div><div class="info-val"><a href="https://www.facebook.com/aietmijar/" target="_blank">facebook.com/aietmijar</a> (7.9k likes)</div></div>
+        <div class="info-row"><div class="info-key">Accreditation</div><div class="info-val">NBA (CSE, ECE + departments)</div></div>
+        <div class="info-row"><div class="info-key">Chairman</div><div class="info-val">Dr. M. Mohan Alva (20+ institutions)</div></div>
+      </div>
+      <div class="lead-content">
+
+        <div class="intel-profile">
+          <div class="ip-item"><div class="ip-key">Why Hot</div><div class="ip-val hot">Alva's group flagship engineering campus; NBA-accredited CSE/ECE; 144-acre campus; principal accessible by email + phone</div></div>
+          <div class="ip-item"><div class="ip-key">Group Play</div><div class="ip-val">Dr. Mohan Alva runs 20+ institutions including Alva's College — one good relationship = group-level access</div></div>
+          <div class="ip-item"><div class="ip-key">Best Angle</div><div class="ip-val">NBA accreditation: industry collaboration documentation + student outcome; affordable quality education mission = cost-conscious but outcome-driven</div></div>
+          <div class="ip-item"><div class="ip-key">Entry Hook</div><div class="ip-val">Principal F. Peter Fernandes + Innovation Cell — principalaiet08@gmail.com is a direct line, not admin</div></div>
+          <div class="ip-item"><div class="ip-key">Opportunity</div><div class="ip-val">AIET warm reference → Alva's College becomes a natural second call; opens entire Alva's ecosystem</div></div>
+          <div class="ip-item"><div class="ip-key">Watch Out</div><div class="ip-val warn">Affordable-education-focused institution — don't lead with premium pricing; lead with value and free pilot first</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-btns">
+            <button class="tab-btn active" onclick="switchTab(this,'aiet-email')">📧 Email</button>
+            <button class="tab-btn" onclick="switchTab(this,'aiet-phone')">📞 Phone</button>
+            <button class="tab-btn" onclick="switchTab(this,'aiet-li')">💼 LinkedIn</button>
+            <button class="tab-btn" onclick="switchTab(this,'aiet-obj')">🛡 Objections</button>
+          </div>
+
+          <div id="aiet-email" class="tab-panel active">
+            <div class="channel-label"><span class="channel-icon">📧</span> Email Outreach — Lead with NBA documentation angle</div>
+            <div class="variant-tag">VARIANT A — NBA Accreditation + Industry Collaboration</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>AI Automation Workshop + MoU Documentation — AIET Industry Collaboration</div>
+            <div class="message-body">Dear Mr. Fernandes,
+
+I'm Anand from ScaleSync, an AI automation agency based in Ahmedabad.
+
+AIET's NBA-accredited programs tell me you maintain rigorous quality standards and understand the value of documented industry collaboration. That's exactly why I'm reaching out — our AI automation workshop comes with full MoU documentation that counts as verified industry collaboration for accreditation records.
+
+What we deliver:
+→ 2-day hands-on AI automation workshop — n8n, LLM APIs, Make.com
+→ Students build 3 working automations during the session itself
+→ ₹900/student — industry-signed certificate per student
+→ Full MoU documentation for AIET's accreditation records
+→ No faculty prep required — fully delivered by our team
+
+Alva's Education Foundation's mission of affordable quality education aligns with what we do: practical skills that directly improve student employability and placement outcomes — no fluff, real results.
+
+Free pilot for first batch of 20 students. 15-minute call to discuss?
+
+— Anand Shrivastava
+ScaleSync AI Automation | scaleyukti.ai</div>
+
+            <hr class="variant-sep">
+
+            <div class="variant-tag">VARIANT B — Student Outcome + Placement (Day 14)</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>Applied AI skills AIET students need for 2026 placements</div>
+            <div class="message-body">Dear Mr. Fernandes,
+
+Automation skills with LLMs and workflow tools are now a shortlist filter at product company hiring. Most engineering graduates — even from accredited institutions with strong CS programs — haven't deployed these tools in a real project.
+
+Our 2-day workshop gives AIET students that edge: real automations built during the session, GitHub portfolio, industry certificate.
+
+MoU documentation included for your accreditation records. Free pilot for first batch to evaluate quality. No commitment.
+
+Worth a quick call?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="aiet-phone" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">📞</span> Phone Script — Day 5 if no email reply</div>
+            <div class="script-note">// Target: 08258-262724/25 or +91 8050585606 · Ask for principal or Innovation Cell</div>
+            <div class="phone-script">[When answered]
+"Hello — could I speak with Mr. Peter Fernandes or the Innovation Cell at AIET Moodabidri?
+
+I'm Anand from ScaleSync — AI automation agency based in Ahmedabad. I had sent an email about a hands-on AI automation workshop partnership for AIET students.
+
+AIET's NBA accreditation and Alva's Foundation mission of quality education are exactly why I'm reaching out here — our workshop adds practical AI automation skills that improve placement outcomes and come with full MoU documentation for accreditation records.
+
+Is Mr. Fernandes available for a 15-minute call this week?
+
+[If gatekeeper] Could you let him know I called? ScaleSync — regarding an AI automation workshop. I'll try the email address directly as well."</div>
+          </div>
+
+          <div id="aiet-li" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">💼</span> LinkedIn / Facebook Outreach</div>
+            <div class="script-note">// AIET is active on Facebook (facebook.com/aietmijar) — try FB message to page + LinkedIn to principal</div>
+            <div class="variant-tag">LINKEDIN CONNECTION NOTE</div>
+            <div class="message-body">Hi Mr. Fernandes, I run AI automation workshops for engineering colleges — sent an email about an AIET partnership. NBA accreditation + industry documentation angle is a natural fit. Happy to connect.</div>
+            <div class="variant-tag">FOLLOW-UP MESSAGE</div>
+            <div class="message-body">Hi Mr. Fernandes, thanks for connecting. We run 2-day AI automation workshops — n8n, LLM APIs, real student projects. Full MoU documentation included, which counts as industry collaboration evidence for NBA accreditation records.
+
+AIET's accreditation-focused approach and Alva's Foundation's commitment to student outcomes make this a clean fit: documented industry program, practical skill outcome, industry certificates.
+
+Free pilot for first batch. 15 minutes to discuss?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="aiet-obj" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">🛡</span> Objection Handlers</div>
+            <div class="objections">
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"₹900/student is too high for our students"</div>
+                <div class="obj-a">"Understood — two options: collect it as a workshop registration fee from students (standard practice), or start with a fully free pilot of 20 students at zero cost. If quality clears your bar, we discuss a paid MoU for the next batch at a rate that works for Alva's."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We do workshops internally"</div>
+                <div class="obj-a">"That's great — we're not here to replace internal efforts. External delivery adds an industry-credentialed certificate students can show on resumes and LinkedIn, which internal programs can't provide. Also adds NBA documentation for external industry collaboration."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"What tools do you cover?"</div>
+                <div class="obj-a">"n8n, Make.com, OpenAI/Gemini/Claude API integration, webhook automation, and one real-world deployment project per student. Happy to share the full day-wise curriculum. Can we schedule 20 minutes to walk through it after you've reviewed?"</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"Can we get group pricing across Alva's campuses?"</div>
+                <div class="obj-a">"Absolutely — that's exactly why AIET is our starting point with Alva's group. A group-level arrangement across AIET + Alva's College gives both campuses a discounted rate and standardised delivery. Let's talk after the AIET pilot confirms quality."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== LEAD 03: YIT ====== -->
+  <div class="lead-card">
+    <div class="lead-header">
+      <div>
+        <div class="lead-badge">Lead 03 · Score 6.5 — Medium-High Priority</div>
+        <div class="lead-name">YIT — Yenepoya Institute of Technology</div>
+        <div class="lead-sub">T&P Head / Principal: Prof. Dr. Abdul Kareem · Moodabidri, Karnataka</div>
+      </div>
+      <div class="score-pill med"><div class="val">6.5</div><div class="lbl">Intel Score</div></div>
+    </div>
+    <div class="lead-body">
+      <div class="lead-info">
+        <div class="info-row"><div class="info-key">Principal</div><div class="info-val">Prof. Dr. Abdul Kareem</div></div>
+        <div class="info-row"><div class="info-key">Chairman</div><div class="info-val">Yenepoya Mohammed Kunhi</div></div>
+        <div class="info-row"><div class="info-key">Address</div><div class="info-val">N.H.13, Thodar, Vidyanagar, Moodabidri 574225</div></div>
+        <div class="info-row"><div class="info-key">Website</div><div class="info-val"><a href="https://yit.edu.in" target="_blank">yit.edu.in</a></div></div>
+        <div class="info-row"><div class="info-key">Type</div><div class="info-val">Private Non-Autonomous (VTU / AICTE)</div></div>
+        <div class="info-row"><div class="info-key">LinkedIn</div><div class="info-val"><a href="https://in.linkedin.com/company/yenepoya-institute-of-technology-moodbidri" target="_blank">YIT on LinkedIn (active)</a></div></div>
+        <div class="info-row"><div class="info-key">Yenepoya Group</div><div class="info-val">University + Hospital + Dental + 4 other institutions</div></div>
+      </div>
+      <div class="lead-content">
+
+        <div class="intel-profile">
+          <div class="ip-item"><div class="ip-key">Why Good</div><div class="ip-val hot">Active LinkedIn page; CS/IT/AIML programs; T&P Cell actively building placement infrastructure; open to industry training</div></div>
+          <div class="ip-item"><div class="ip-key">T&P Focus</div><div class="ip-val">YIT's T&P department is implementing VAST training program — they are actively buying external placement support</div></div>
+          <div class="ip-item"><div class="ip-key">Best Angle</div><div class="ip-val">Position workshop as T&P's win — placement stat improvement, not academic department event</div></div>
+          <div class="ip-item"><div class="ip-key">Group Angle</div><div class="ip-val">Yenepoya group has a university, hospital, dental college — but YIT is independent for training decisions; pitch YIT standalone first</div></div>
+          <div class="ip-item"><div class="ip-key">Entry Hook</div><div class="ip-val">T&P Head is the fastest route — frame it as a T&P-owned initiative, not faculty workshop</div></div>
+          <div class="ip-item"><div class="ip-key">Watch Out</div><div class="ip-val warn">Non-autonomous (VTU-affiliated) — less budget flexibility than MITE; free pilot first is critical</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-btns">
+            <button class="tab-btn active" onclick="switchTab(this,'yit-email')">📧 Email</button>
+            <button class="tab-btn" onclick="switchTab(this,'yit-phone')">📞 Phone</button>
+            <button class="tab-btn" onclick="switchTab(this,'yit-li')">💼 LinkedIn</button>
+            <button class="tab-btn" onclick="switchTab(this,'yit-obj')">🛡 Objections</button>
+          </div>
+
+          <div id="yit-email" class="tab-panel active">
+            <div class="channel-label"><span class="channel-icon">📧</span> Email Outreach — Target T&P Head, CC Principal</div>
+            <div class="variant-tag">VARIANT A — T&P Placement Angle</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>AI Automation Workshop for YIT Students — Placement Differentiation Proposal</div>
+            <div class="message-body">Dear T&P Head / Dr. Abdul Kareem,
+
+I'm Anand from ScaleSync, an AI automation agency based in Ahmedabad.
+
+YIT's Training & Placement department is clearly building something strong — VAST training, placement infrastructure, industry engagement. I'm reaching out because there's one skill gap your students face that we can close in 2 days: applied AI automation with LLMs and workflow tools.
+
+Product companies now filter freshers for this. Most CS/IT/AIML graduates can write code — they can't build an automated pipeline from an LLM API to a client workflow without hand-holding. Our workshop changes that.
+
+What we offer:
+→ 2-day hands-on workshop — n8n, Make.com, LLM APIs (OpenAI/Gemini/Claude)
+→ Students build 3 working automations they can demo in interviews
+→ ₹900/student — T&P can offer as premium placement prep
+→ Industry certificate per student — adds to their resume
+→ No faculty prep — fully delivered, T&P just confirms dates
+
+Your T&P team gets a differentiated offering. Your students get interview-ready projects.
+
+Free pilot for first 20 students — evaluate placement impact before any paid MoU.
+
+15-minute call this week?
+
+— Anand Shrivastava
+ScaleSync AI Automation | scaleyukti.ai</div>
+
+            <hr class="variant-sep">
+
+            <div class="variant-tag">VARIANT B — Free Pilot First (Day 14)</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>Free AI workshop pilot for 20 YIT students — zero commitment</div>
+            <div class="message-body">Dear [T&P Head],
+
+We're offering YIT a free AI automation workshop pilot — 20 students, 2 days, real hands-on projects with LLM APIs and workflow tools. No cost. No commitment.
+
+Students build working automations they can show in interviews. We're expanding in the Moodabidri–Mangalore corridor and want YIT's T&P team's feedback on the program.
+
+If placement impact is clear, we discuss a paid MoU for next batch. If not, nothing lost.
+
+10 minutes to confirm a date?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="yit-phone" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">📞</span> Phone Script — Day 5</div>
+            <div class="script-note">// Website: yit.edu.in — find T&P contact number there before calling</div>
+            <div class="phone-script">[When answered]
+"Hello — is this the Training & Placement office at YIT Moodabidri?
+
+I'm Anand from ScaleSync — AI automation agency. I sent an email about an AI automation workshop partnership for your students.
+
+YIT's T&P team is doing strong work on placement prep — our 2-day workshop adds one layer that's now actively filtering candidates at product companies: applied LLM automation and workflow tools. Students build real projects they can demo in interviews.
+
+Is the T&P head available for a 15-minute call this week?
+
+[If gatekeeper]
+Could you let them know I called? ScaleSync — regarding an AI automation workshop. I also sent an email — can you confirm that reached the right desk?
+
+[Note: Primary goal here is confirm email reached T&P and get a name/direct number]"</div>
+          </div>
+
+          <div id="yit-li" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">💼</span> LinkedIn Outreach — YIT has active LinkedIn page</div>
+            <div class="variant-tag">CONNECTION NOTE — to T&P Head or Principal</div>
+            <div class="message-body">Hi, I run AI automation workshops for engineering colleges — sent an email to YIT about a placement prep partnership. YIT's active T&P investment makes this a strong fit. Happy to connect.</div>
+            <div class="variant-tag">FOLLOW-UP MESSAGE</div>
+            <div class="message-body">Hi, thanks for connecting. We're ScaleSync — AI automation agency running hands-on workshops for engineering students.
+
+YIT's T&P department is building something strong. Our 2-day workshop complements it: students build real AI automation projects — n8n, LLM APIs, workflow tools — that they can demo in interviews. Companies are now shortlisting for this.
+
+Free pilot for first 20 students to evaluate impact. If results are good, paid MoU for next batch.
+
+Worth a quick call?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="yit-obj" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">🛡</span> Objection Handlers</div>
+            <div class="objections">
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We already have external training through VAST program"</div>
+                <div class="obj-a">"VAST covers Verbal, Aptitude, Soft Skills, Technical — that's exactly the right foundation. AI automation is the applied deployment layer on top: students who can also build LLM workflows stand out from every other campus running VAST. Complementary, not competing."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"Budget is tight — can't afford ₹900/student"</div>
+                <div class="obj-a">"Start with a free pilot — 20 students, zero cost. If placement outcomes are visible (and they will be — students demo 3 working projects), that's your ROI case for management. Collect the fee from students as premium placement prep in batch 2."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We need VTU calendar alignment"</div>
+                <div class="obj-a">"Fully flexible — we fit into any slot: weekend, elective, lab session, or semester break. Just share your academic calendar and we'll map the workshop to a date that doesn't touch core VTU schedules."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== LEAD 04: ALVA'S COLLEGE ====== -->
+  <div class="lead-card">
+    <div class="lead-header">
+      <div>
+        <div class="lead-badge">Lead 04 · Score 6.0 — Medium Priority · Use AIET reference first</div>
+        <div class="lead-name">Alva's College</div>
+        <div class="lead-sub">Principal / T&P Cell · Vidyagiri, Moodabidri, Karnataka</div>
+      </div>
+      <div class="score-pill med"><div class="val">6.0</div><div class="lbl">Intel Score</div></div>
+    </div>
+    <div class="lead-body">
+      <div class="lead-info">
+        <div class="info-row"><div class="info-key">Contact (Principal)</div><div class="info-val">+91 8147760394</div></div>
+        <div class="info-row"><div class="info-key">Contact (Office)</div><div class="info-val">+91 8197617333</div></div>
+        <div class="info-row"><div class="info-key">Admission</div><div class="info-val">+91 8884455526</div></div>
+        <div class="info-row"><div class="info-key">Email</div><div class="info-val">ac@alvas.org</div></div>
+        <div class="info-row"><div class="info-key">Website</div><div class="info-val"><a href="https://alvascollege.org" target="_blank">alvascollege.org</a></div></div>
+        <div class="info-row"><div class="info-key">Type</div><div class="info-val">Private — Alva's Education Foundation (Mangalore University)</div></div>
+        <div class="info-row"><div class="info-key">Accreditation</div><div class="info-val">NAAC B+ | UGC 2(f) & 12(B)</div></div>
+        <div class="info-row"><div class="info-key">Programs</div><div class="info-val">28 UG + 21 PG — Arts, Science, Commerce, Management</div></div>
+      </div>
+      <div class="lead-content">
+
+        <div class="intel-profile">
+          <div class="ip-item"><div class="ip-key">Why Good</div><div class="ip-val hot">28 UG + 21 PG programs; BCA, MCA, MBA, BSc CS students are prime AI automation target; Mangalore University rank holder every year</div></div>
+          <div class="ip-item"><div class="ip-key">AIET Bridge</div><div class="ip-val">Both are Alva's Education Foundation campuses — if AIET pilot is done, mention it to principal here; same chairman Dr. Mohan Alva</div></div>
+          <div class="ip-item"><div class="ip-key">Best Angle</div><div class="ip-val">BCA/MCA/MBA students for AI automation; placement cell as entry point — not academic departments</div></div>
+          <div class="ip-item"><div class="ip-key">Target Depts</div><div class="ip-val">BCA, BSc Computer Science, MCA, MBA — these students need no-code AI automation most</div></div>
+          <div class="ip-item"><div class="ip-key">Entry Hook</div><div class="ip-val">Use AIET reference if warm; otherwise pitch via T&P Cell directly — they run active placement support</div></div>
+          <div class="ip-item"><div class="ip-key">Watch Out</div><div class="ip-val warn">Arts/Commerce college — faculty may not understand AI automation value; pitch must be student outcome and placement-focused, not technical</div></div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-btns">
+            <button class="tab-btn active" onclick="switchTab(this,'ac-email')">📧 Email</button>
+            <button class="tab-btn" onclick="switchTab(this,'ac-phone')">📞 Phone</button>
+            <button class="tab-btn" onclick="switchTab(this,'ac-li')">💼 LinkedIn / Ref</button>
+            <button class="tab-btn" onclick="switchTab(this,'ac-obj')">🛡 Objections</button>
+          </div>
+
+          <div id="ac-email" class="tab-panel active">
+            <div class="channel-label"><span class="channel-icon">📧</span> Email Outreach — Placement focus, non-technical language</div>
+            <div class="variant-tag">VARIANT A — BCA/MCA/MBA Student Outcome (Primary)</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>AI Automation Workshop for Alva's BCA/MCA/MBA Students — Placement Partnership</div>
+            <div class="message-body">Dear Principal,
+
+I'm Anand from ScaleSync, an AI automation agency based in Ahmedabad.
+
+I'm reaching out because Alva's College's placement focus and diverse graduate programs are exactly the right fit for what we offer. Your BCA, MCA, and MBA students are entering a job market where AI automation skills are now a direct shortlist filter at companies — and most colleges haven't caught up.
+
+Our 2-day hands-on workshop solves that:
+→ Students learn to build real AI-powered automations using LLMs and no-code tools
+→ No coding background needed for the core exercises — accessible to BCA, BSc, MBA students alike
+→ Every student leaves with 3 working projects and an industry certificate
+→ ₹900/student — collectable as a workshop fee
+→ Full MoU documentation for accreditation records
+
+Alva's College's track record as a consistent Mangalore University rank producer tells me your students are ready for this. The ones who complete our workshop stand out in placements.
+
+Free pilot for first 20 students to evaluate quality. 15-minute call this week?
+
+— Anand Shrivastava
+ScaleSync AI Automation | scaleyukti.ai</div>
+
+            <hr class="variant-sep">
+
+            <div class="variant-tag">VARIANT B — AIET Reference + Group Angle (use if AIET is warm first)</div>
+            <div class="subject-line"><div class="lbl">SUBJECT</div>Following up: AI Workshop at AIET — partnership for Alva's College too?</div>
+            <div class="message-body">Dear Principal,
+
+I'm Anand from ScaleSync. We recently partnered with AIET (Alva's Institute of Engineering & Technology) for an AI automation workshop — [mention outcome/pilot result].
+
+Given that both institutions are part of Alva's Education Foundation, I wanted to reach out about extending the same program to Alva's College, particularly for your BCA, MCA, BSc CS, and MBA students.
+
+Same workshop. Same outcomes — real AI automation projects, industry certificate, placement differentiation.
+
+Would a group arrangement across both Alva's campuses make sense? Happy to discuss a rate that works for the Foundation.
+
+15 minutes this week?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="ac-phone" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">📞</span> Phone Script — Day 5</div>
+            <div class="script-note">// Principal direct: +91 8147760394 · Office: +91 8197617333 · Lead with student outcome, not tech</div>
+            <div class="phone-script">[When answered]
+"Hello — could I speak with the Principal's office at Alva's College, Moodabidri?
+
+I'm Anand from ScaleSync — AI automation agency. I sent an email about an AI workshop partnership for your BCA, MCA, and MBA students.
+
+Companies are now filtering freshers for AI automation skills — our 2-day workshop gives students 3 working projects they can show in interviews. Specifically designed to be accessible for BCA and management students, not just engineers.
+
+Is the principal available for a 15-minute call? Or could you tell me the best contact for placement cell partnerships?
+
+[If asked about AIET connection]
+We're also in conversation with AIET — same Alva's campus — so this would be a natural group arrangement."</div>
+          </div>
+
+          <div id="ac-li" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">💼</span> LinkedIn / Reference Strategy</div>
+            <div class="script-note">// Strategy: Reach AIET first → use AIET reference when approaching Alva's College</div>
+            <div class="variant-tag">COLD LINKEDIN MESSAGE (if no AIET reference yet)</div>
+            <div class="message-body">Hi, I run AI automation workshops for college students — sent an email to Alva's College about a BCA/MCA/MBA placement workshop partnership. Alva's placement track record and university rankings make this a strong fit. Happy to connect.</div>
+            <div class="variant-tag">MESSAGE WITH AIET REFERENCE (preferred)</div>
+            <div class="message-body">Hi, we recently ran an AI automation workshop at AIET (Alva's Engineering campus) — results were strong. Reaching out to explore the same for Alva's College, particularly BCA, MCA, and MBA students.
+
+Students build real AI automation projects in 2 days — no-code and LLM-based tools. Companies are filtering for this in placements now.
+
+Group arrangement across both Alva's campuses possible. 15 minutes to discuss?
+
+— Anand | ScaleSync, scaleyukti.ai</div>
+          </div>
+
+          <div id="ac-obj" class="tab-panel">
+            <div class="channel-label"><span class="channel-icon">🛡</span> Objection Handlers</div>
+            <div class="objections">
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"Our students are arts/commerce — AI workshops aren't relevant"</div>
+                <div class="obj-a">"That's a common assumption that's changing fast. Our workshop is specifically designed to be accessible without coding background. BCA, BSc, MBA, even B.Com students can build AI automations with n8n and no-code LLM tools. The job market doesn't distinguish — companies want people who can automate workflows regardless of their stream."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"We're affiliated to Mangalore University — scheduling is rigid"</div>
+                <div class="obj-a">"Fully flexible timing — we fit into any slot: a weekend, elective period, or semester break. Just share the academic calendar and we map around it. Zero disruption to Mangalore University schedules."</div>
+              </div>
+              <div class="obj-item">
+                <div class="obj-q" onclick="toggleObj(this)">"What's the group rate if we do both AIET and Alva's College?"</div>
+                <div class="obj-a">"Happy to discuss a group arrangement across both Alva's Foundation campuses — standardised delivery, discounted rate for combined batches. Let's get the AIET pilot done first, then structure the group deal together."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>⚡ ScaleSync AI Automation · Ahmedabad, Gujarat · <a href="https://scaleyukti.ai">scaleyukti.ai</a> · Internal Use Only · May 2026</p>
+</footer>
+
+<script>
+function switchTab(btn, panelId) {
+  const card = btn.closest('.lead-card') || btn.closest('.section');
+  const allBtns = btn.closest('.tab-btns').querySelectorAll('.tab-btn');
+  allBtns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const container = btn.closest('.tabs');
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(panelId);
+  if (target) target.classList.add('active');
+}
+
+function toggleObj(el) {
+  const item = el.closest('.obj-item');
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
