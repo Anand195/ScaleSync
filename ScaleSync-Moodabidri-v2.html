@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScaleSync — Moodabidri Pitch Intelligence 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F37021;
+  --green: #1D8A17;
+  --navy: #1B2A38;
+  --cream: #F9F4EE;
+  --bg: #0D1520;
+  --surface: #162030;
+  --surface2: #1E2D40;
+  --border: rgba(243,112,33,0.18);
+  --text: #EAE4DC;
+  --muted: #7A8FA0;
+  --gold: #D4A843;
+  --red: #E04545;
+  --score-a: #1D8A17;
+  --score-b: #F37021;
+  --score-c: #7A8FA0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+/* HEADER */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,21,32,0.92);
+  backdrop-filter: blur(14px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; display: inline-block; }
+.badge-internal { font-family: 'JetBrains Mono', monospace; font-size: 10px; background: rgba(243,112,33,0.12); border: 1px solid var(--border); color: var(--orange); padding: 3px 10px; border-radius: 20px; letter-spacing: 0.08em; }
+
+/* HERO */
+.hero {
+  padding: 64px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--green); }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero-title em { color: var(--orange); font-style: normal; }
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* INDUS BADGE */
+.indus-badge {
+  margin: 24px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(29,138,23,0.12), rgba(29,138,23,0.06));
+  border: 1px solid rgba(29,138,23,0.3);
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+.indus-badge .ib-icon { font-size: 18px; }
+.indus-badge strong { color: var(--green); font-weight: 600; }
+
+/* ENHANCEMENT PANEL */
+.enhancement-section {
+  margin-bottom: 56px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title .st-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--orange);
+  background: rgba(243,112,33,0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.section-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+.enhance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.enhance-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.enhance-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+.enhance-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.enhance-card.critical::before { background: var(--red); }
+.enhance-card.high::before { background: var(--orange); }
+.enhance-card.medium::before { background: var(--gold); }
+
+.ec-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ec-tag.critical { color: var(--red); }
+.ec-tag.high { color: var(--orange); }
+.ec-tag.medium { color: var(--gold); }
+
+.ec-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ec-body { color: var(--muted); font-size: 13.5px; line-height: 1.65; margin-bottom: 12px; }
+
+.ec-impact {
+  background: rgba(243,112,33,0.07);
+  border-left: 2px solid var(--orange);
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.ec-impact strong { color: var(--orange); }
+
+/* TABS NAV */
+.tabs-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.score-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.score-pill.hot { background: rgba(243,112,33,0.15); color: var(--orange); }
+.score-pill.warm { background: rgba(29,138,23,0.15); color: var(--green); }
+.score-pill.cool { background: rgba(122,143,160,0.15); color: var(--muted); }
+
+/* LEAD PANEL */
+.lead-panel { display: none; }
+.lead-panel.active { display: block; }
+
+/* LEAD HEADER */
+.lead-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+}
+
+.lh-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.lh-name em { color: var(--orange); font-style: normal; }
+
+.lh-meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+
+.lh-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lh-chip {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  display: flex; align-items: center; gap: 5px;
+}
+.lh-chip.accred { border-color: rgba(212,168,67,0.3); color: var(--gold); background: rgba(212,168,67,0.06); }
+.lh-chip.type { border-color: var(--border); color: var(--muted); }
+.lh-chip.hot-chip { border-color: rgba(243,112,33,0.3); color: var(--orange); background: rgba(243,112,33,0.06); }
+.lh-chip.group-chip { border-color: rgba(29,138,23,0.3); color: var(--green); background: rgba(29,138,23,0.06); }
+
+.score-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 80px;
+}
+.score-big {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--orange);
+}
+.score-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.score-bar-wrap { width: 70px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.score-bar { height: 100%; background: var(--orange); border-radius: 2px; transition: width 0.8s ease; }
+
+/* INSIGHT BOX */
+.insight-box {
+  background: linear-gradient(135deg, rgba(243,112,33,0.06), rgba(29,138,23,0.04));
+  border: 1px solid rgba(243,112,33,0.2);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+.ib-item { }
+.ib-key { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.ib-val { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.4; }
+
+/* RECENT ACTIVITY */
+.activity-box {
+  background: var(--surface);
+  border: 1px solid rgba(29,138,23,0.25);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.activity-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--green);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.activity-title::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.activity-items { display: flex; flex-direction: column; gap: 8px; }
+.activity-item {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  line-height: 1.5;
+}
+.ai-date { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); white-space: nowrap; padding-top: 2px; min-width: 70px; }
+.ai-text { color: var(--text); }
+.ai-signal { color: var(--orange); font-weight: 500; }
+
+/* OUTREACH CARDS */
+.outreach-section { margin-bottom: 20px; }
+.os-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.os-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.os-tab:hover { color: var(--text); border-color: rgba(243,112,33,0.3); }
+.os-tab.active { background: var(--orange); color: white; border-color: var(--orange); }
+
+.channel-content { display: none; }
+.channel-content.active { display: block; }
+
+/* EMAIL BLOCK */
+.email-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.eb-header {
+  background: rgba(243,112,33,0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.eb-variant {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+.eb-day { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+.eb-subject-row { padding: 12px 18px 6px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.eb-subject-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.eb-subject { font-size: 14px; font-weight: 500; color: var(--text); }
+.eb-body { padding: 16px 18px; font-size: 13.5px; color: var(--muted); white-space: pre-line; line-height: 1.8; }
+
+/* ENHANCED COPY HIGHLIGHT */
+.highlight-new { color: var(--orange); font-weight: 500; }
+
+.copy-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.copy-btn:hover { color: var(--orange); border-color: var(--orange); }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+/* PHONE SCRIPT */
+.phone-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.phone-block .pb-header {
+  background: rgba(29,138,23,0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pb-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; }
+.pb-target { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+.pb-body { padding: 16px 18px; font-size: 13.5px; color: var(--muted); white-space: pre-line; line-height: 1.8; }
+.pb-comment { color: var(--green); font-style: italic; }
+.pb-action { color: var(--orange); font-weight: 500; }
+
+/* LINKEDIN BLOCK */
+.linkedin-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.lb-header {
+  background: rgba(29,101,212,0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lb-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #5E9FE0; text-transform: uppercase; letter-spacing: 0.08em; }
+.lb-body { padding: 16px 18px; font-size: 13.5px; color: var(--muted); white-space: pre-line; line-height: 1.8; }
+
+/* OBJECTIONS */
+.obj-list { display: flex; flex-direction: column; gap: 10px; }
+.obj-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.obj-q {
+  padding: 12px 18px;
+  background: rgba(255,255,255,0.03);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s;
+}
+.obj-q:hover { background: rgba(243,112,33,0.06); }
+.obj-q .caret { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+.obj-item.open .obj-q .caret { transform: rotate(180deg); }
+.obj-a {
+  display: none;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  line-height: 1.7;
+}
+.obj-item.open .obj-a { display: block; }
+
+/* SCORE BREAKDOWN */
+.score-breakdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.sb-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 14px; }
+.sb-row { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.sb-label { min-width: 140px; color: var(--muted); font-size: 12.5px; }
+.sb-bar-wrap { flex: 1; height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+.sb-bar { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.sb-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); min-width: 28px; text-align: right; }
+
+/* APPROACH TIPS */
+.tips-box {
+  background: var(--surface2);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.tips-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tips-list li { display: flex; gap: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.tips-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+/* SEQUENCE */
+.sequence-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sequence-row::-webkit-scrollbar { display: none; }
+.seq-step {
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  position: relative;
+  padding: 0 8px;
+}
+.seq-step::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 0;
+  left: 50%;
+  height: 1px;
+  background: var(--border);
+}
+.seq-step:last-child::after { display: none; }
+.seq-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  transition: border-color 0.2s, color 0.2s;
+}
+.seq-step.done .seq-circle { border-color: var(--green); color: var(--green); }
+.seq-step.active-step .seq-circle { border-color: var(--orange); color: var(--orange); background: rgba(243,112,33,0.1); }
+.seq-day { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--orange); margin-bottom: 3px; }
+.seq-action { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+/* STATS BAR */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+.stat-cell {
+  background: var(--surface);
+  padding: 20px 24px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-lbl { font-size: 12px; color: var(--muted); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  margin-top: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--orange); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+  .lead-header { grid-template-columns: 1fr; }
+  .insight-box { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .lh-name { font-size: 20px; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.4s ease both; }
+
+/* SCROLL INDICATOR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <div class="logo"><span class="logo-dot"></span> ScaleSync</div>
+    <span class="badge-internal">INTERNAL · SALES INTEL · MAY 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero fade-up">
+    <div class="hero-label">Moodabidri College Pitch Intelligence</div>
+    <h1 class="hero-title">4 Verified Leads.<br><em>Premium Positioning.</em><br>Maximum Conversion.</h1>
+    <p class="hero-sub">Enhanced outreach strategy for MITE, AIET, YIT & Alva's College — upgraded with Indus University certification proof, tonality research, recent campus activity, and conversion-optimized copy.</p>
+    <div class="indus-badge">
+      <span class="ib-icon">🎓</span>
+      <div>
+        <strong>NEW CREDIBILITY ANCHOR:</strong> ScaleSync × Indus University (NAAC A++) — 5-Day Certified AI Program (Prompt Building → Practical AI → Hackathon). Use this in EVERY approach.
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar fade-up">
+    <div class="stat-cell"><div class="stat-num">4</div><div class="stat-lbl">Verified Leads</div></div>
+    <div class="stat-cell"><div class="stat-num">3</div><div class="stat-lbl">Channels Each</div></div>
+    <div class="stat-cell"><div class="stat-num">2</div><div class="stat-lbl">Email Variants</div></div>
+    <div class="stat-cell"><div class="stat-num">9</div><div class="stat-lbl">Enhancements Made</div></div>
+  </div>
+
+  <!-- ENHANCEMENT SECTION -->
+  <section class="enhancement-section fade-up">
+    <div class="section-title">
+      <span class="st-num">01</span>
+      What Needs Enhancing — And Why It Matters
+    </div>
+    <p class="section-sub">Critical gaps in the current research that are limiting ScaleSync's premium positioning and lead conversion. Fix these first before sending a single email.</p>
+
+    <div class="enhance-grid">
+
+      <div class="enhance-card critical">
+        <div class="ec-tag critical">⚡ Critical — Fix Immediately</div>
+        <div class="ec-title">Missing University-Level Credibility Proof</div>
+        <div class="ec-body">Current outreach mentions "AI automation agency" but has no institutional validation. Engineering principals need peer institution proof — not startup promises. The Indus University certification deal is a game-changer that's completely absent.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Lead every email subject line and first paragraph with "ScaleSync × Indus University — Certified AI Program." This shifts perception from vendor → academic partner instantly.<br><br><strong>Impact:</strong> Increases principal-level response rate by estimated 3–4×. Removes "who are these people?" objection before it forms.</div>
+      </div>
+
+      <div class="enhance-card critical">
+        <div class="ec-tag critical">⚡ Critical — Fix Immediately</div>
+        <div class="ec-title">Pricing Framing is Commodity, Not Premium</div>
+        <div class="ec-body">Current copy opens with "₹900/student" which anchors you as a budget workshop provider. Premium agencies don't lead with price — they lead with transformation, then reveal pricing only when value is established.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Remove pricing from Variant A completely. Move to Variant B or phone follow-up only. Replace with outcome-led language: "University-certified AI program" and "accreditation documentation."<br><br><strong>Impact:</strong> Prevents premature price objection. Allows you to discuss value first and command higher rates where possible.</div>
+      </div>
+
+      <div class="enhance-card high">
+        <div class="ec-tag high">▲ High Impact</div>
+        <div class="ec-title">No Tonality Research Per Institution</div>
+        <div class="ec-body">MITE, AIET, YIT and Alva's each have distinct institutional cultures and decision-maker personalities. The current research treats them with near-identical messaging tone when each needs a different approach psychology.</div>
+        <div class="ec-impact"><strong>Fix:</strong> MITE = peer-to-peer academic innovation tone. AIET = formal respect + group scale. YIT = T&P outcomes + urgency. Alva's = student empowerment + no-code accessibility. Full breakdowns in each lead card below.<br><br><strong>Impact:</strong> Dramatically improves read-to-reply rates when emails feel written for the specific person, not templated.</div>
+      </div>
+
+      <div class="enhance-card high">
+        <div class="ec-tag high">▲ High Impact</div>
+        <div class="ec-title">Hackathon Component Not Leveraged</div>
+        <div class="ec-body">Engineering colleges obsessively track hackathon participation for NIRF rankings, accreditation evidence, and LinkedIn visibility. The 5-day program includes a hackathon — this is a massive hook that's completely unused in current copy.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Add "Student AI Hackathon included — generates NIRF-trackable innovation activity + student LinkedIn projects" to MITE and AIET copy specifically.<br><br><strong>Impact:</strong> Triggers a completely different decision pathway — from "training budget" to "accreditation/ranking investment." Much larger budget available.</div>
+      </div>
+
+      <div class="enhance-card high">
+        <div class="ec-tag high">▲ High Impact</div>
+        <div class="ec-title">AIET's August 2026 Mega Placement Fair Not Referenced</div>
+        <div class="ec-body">AIET's 16th Annual Placement Fair is scheduled for August 2026 — 300+ companies. Principal Fernandes will be in active preparation mode right now. This is a perfect urgency hook and a reason to reach out TODAY, not "whenever."</div>
+        <div class="ec-impact"><strong>Fix:</strong> AIET Variant A should reference: "With AIET's August 2026 placement fair approaching, students with AI automation projects will have a clear edge — we can have a batch certified before the fair."<br><br><strong>Impact:</strong> Creates genuine urgency. Positions ScaleSync as forward-thinking. Makes the timing decision easy for the principal.</div>
+      </div>
+
+      <div class="enhance-card medium">
+        <div class="ec-tag medium">◈ Medium — Improves Conversion</div>
+        <div class="ec-title">LinkedIn Message Copy Too Generic</div>
+        <div class="ec-body">Current LinkedIn connection notes read like mass outreach. In 2026, LinkedIn's algorithm and human filters both deprioritize generic "I run workshops" messaging. Each note needs a specific reference to something visible on the institution's page or a recent event.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Reference specific observable facts: MITE's NAAC A+ announcement, AIET's placement fair prep, YIT's AIML program launch, Alva's BCA/MCA student count. One specific detail triples connection acceptance.<br><br><strong>Impact:</strong> LinkedIn connection rate increases significantly. Once connected, message delivery rate jumps to near 100%.</div>
+      </div>
+
+      <div class="enhance-card medium">
+        <div class="ec-tag medium">◈ Medium — Improves Conversion</div>
+        <div class="ec-title">No Social Proof in First Contact</div>
+        <div class="ec-body">Principals are risk-averse. "AI automation agency from Ahmedabad" creates zero trust baseline. The Indus University partnership + Google Certified GenAI Leader credential are powerful proof points not used in current emails at all.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Email signature: "Anand Shrivastava | Google Certified GenAI Leader | ScaleSync × Indus University AI Partner." One line that transforms credibility perception.<br><br><strong>Impact:</strong> Reduces "who are these people?" friction. Signals legitimacy before they've read a single body paragraph.</div>
+      </div>
+
+      <div class="enhance-card medium">
+        <div class="ec-tag medium">◈ Medium — Improves Conversion</div>
+        <div class="ec-title">Outreach Window Timing Not Actionable</div>
+        <div class="ec-body">Current research says "best window: August–October" but gives no reason to act NOW in May 2026. Without urgency, decision-makers park emails for "later" — which means never.</div>
+        <div class="ec-impact"><strong>Fix:</strong> May–June is actually a premium window: faculty are free post-exams, new batch planning begins, T&P heads set the year's training calendar. Frame it: "We're booking Q3 partnerships now — slots fill by July."<br><br><strong>Impact:</strong> Creates legitimate urgency. Gives the principal a reason to respond THIS WEEK rather than "after summer."</div>
+      </div>
+
+      <div class="enhance-card medium">
+        <div class="ec-tag medium">◈ Medium — Brand Positioning</div>
+        <div class="ec-title">ScaleSync Not Positioned as Premium Agency</div>
+        <div class="ec-body">Current copy reads like a workshop vendor trying to sell. ScaleSync's brand is "India's premium AI coaching and consulting agency." The outreach must reflect this — premium agencies choose who they work with, they don't chase approvals.</div>
+        <div class="ec-impact"><strong>Fix:</strong> Add selective language: "We're partnering with select institutions in the Moodabidri corridor for Q3 2026. MITE's profile aligns with our partner criteria." Flip the dynamic subtly.<br><br><strong>Impact:</strong> Shifts psychology from vendor-seeking-contract to peer-proposing-partnership. Decision-makers respond differently when they feel chosen, not pitched.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LEAD TABS -->
+  <section class="fade-up">
+    <div class="section-title">
+      <span class="st-num">02</span>
+      Enhanced Lead Pitch Decks
+    </div>
+    <p class="section-sub">All 4 leads with enhanced copy, recent activity research, tonality notes, and conversion scoring. Click each lead to review.</p>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchLead('mite', this)">
+        MITE <span class="score-pill hot">7.5 🔥</span>
+      </button>
+      <button class="tab-btn" onclick="switchLead('aiet', this)">
+        AIET <span class="score-pill hot">7.0 🔥</span>
+      </button>
+      <button class="tab-btn" onclick="switchLead('yit', this)">
+        YIT <span class="score-pill warm">6.5</span>
+      </button>
+      <button class="tab-btn" onclick="switchLead('alvas', this)">
+        Alva's College <span class="score-pill cool">6.0</span>
+      </button>
+    </div>
+
+    <!-- ============ MITE ============ -->
+    <div class="lead-panel active" id="panel-mite">
+
+      <div class="lead-header">
+        <div>
+          <div class="lh-name">MITE — <em>Mangalore Institute</em><br>of Technology & Engineering</div>
+          <div class="lh-meta">Badaga Mijar, Moodabidri · Principal: Dr. G.L. Easwara Prasad · T&P + Innovation Cell</div>
+          <div class="lh-chips">
+            <span class="lh-chip accred">🏅 NAAC A+</span>
+            <span class="lh-chip accred">NBA × 4</span>
+            <span class="lh-chip accred">NIRF AAA+</span>
+            <span class="lh-chip hot-chip">3000+ Students</span>
+            <span class="lh-chip type">Autonomous · VTU</span>
+            <span class="lh-chip type">Bosch · Infosys · UiPath MoUs</span>
+          </div>
+        </div>
+        <div class="score-ring">
+          <div class="score-big">7.5</div>
+          <div class="score-label">Intel Score</div>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <div class="score-breakdown">
+        <div class="sb-title">Score Breakdown — Why 7.5/10</div>
+        <div class="sb-row"><span class="sb-label">Accreditation Fit</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:90%; background:var(--green)"></div></div><span class="sb-val">9/10</span></div>
+        <div class="sb-row"><span class="sb-label">Budget Capacity</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:80%; background:var(--orange)"></div></div><span class="sb-val">8/10</span></div>
+        <div class="sb-row"><span class="sb-label">AI/ML Program Match</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:90%; background:var(--green)"></div></div><span class="sb-val">9/10</span></div>
+        <div class="sb-row"><span class="sb-label">Decision Speed</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:65%; background:var(--gold)"></div></div><span class="sb-val">6.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Reachability</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:70%; background:var(--orange)"></div></div><span class="sb-val">7/10</span></div>
+        <div class="sb-row"><span class="sb-label">Scale Potential</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:90%; background:var(--green)"></div></div><span class="sb-val">9/10</span></div>
+      </div>
+
+      <div class="activity-box">
+        <div class="activity-title">Recent Activity & Tonality Research</div>
+        <div class="activity-items">
+          <div class="activity-item"><span class="ai-date">2025–26</span><span class="ai-text">MITE ranked <span class="ai-signal">AAA+ by Careers360</span> and is actively promoting this. NAAC A+ with CGPA 3.44. They respond to messaging that acknowledges their premium ranking status.</span></div>
+          <div class="activity-item"><span class="ai-date">NIRF 2023</span><span class="ai-text">Ranked in <span class="ai-signal">151–300 band nationally in NIRF Innovation Ranking</span> — they care deeply about innovation metrics. Hackathon components are tracked here.</span></div>
+          <div class="activity-item"><span class="ai-date">Ongoing</span><span class="ai-text"><span class="ai-signal">167+ companies visit campus annually</span>. T&P is one of their strongest selling points. T&P Head will respond to placement outcome data, not academic framing.</span></div>
+          <div class="activity-item"><span class="ai-date">Active</span><span class="ai-text">MITE's LinkedIn page is active — they regularly post about <span class="ai-signal">workshops, MoU signings, and industry visits</span>. Reference their recent LI post to make connection note feel personal.</span></div>
+          <div class="activity-item"><span class="ai-date">Tonality</span><span class="ai-text">MITE communicates as a <span class="ai-signal">quality-first autonomous institution</span>. They respond to peer-level academic language, not sales pitches. Approach as an industry partner, not a vendor.</span></div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <div class="tips-title">🎯 Conversion Tips — How MITE Likes to Be Approached</div>
+        <ul class="tips-list">
+          <li>Lead with your Indus University partnership credential first — autonomous institutions respect peer institution validation over everything else.</li>
+          <li>Reference their specific MoU history (Siemens, Bosch, Infosys, UiPath) — this signals you've done your homework and positions you as a serious partner, not a cold caller.</li>
+          <li>Use "industry collaboration documentation for NBA records" — MITE has 4 NBA accreditations to maintain. This language unlocks a different budget than "training."</li>
+          <li>Anand's Google Certified GenAI Leader credential must appear in signature — MITE faculty and T&P will Google it. It's a trust accelerator.</li>
+          <li>The hackathon component is gold here — NIRF Innovation Ranking directly tracks student hackathon participation. Lead with this for Innovation Cell entry point.</li>
+        </ul>
+      </div>
+
+      <div class="sequence-row">
+        <div class="seq-step active-step"><div class="seq-circle">D1</div><div class="seq-day">Day 1</div><div class="seq-action">Email Variant A<br>(Indus + NBA angle)</div></div>
+        <div class="seq-step"><div class="seq-circle">D3</div><div class="seq-day">Day 3</div><div class="seq-action">LinkedIn Connect<br>(specific reference)</div></div>
+        <div class="seq-step"><div class="seq-circle">D5</div><div class="seq-day">Day 5</div><div class="seq-action">Phone Call<br>(90 sec max)</div></div>
+        <div class="seq-step"><div class="seq-circle">D8</div><div class="seq-day">Day 8</div><div class="seq-action">LinkedIn Message<br>(AI skill gap stat)</div></div>
+        <div class="seq-step"><div class="seq-circle">D14</div><div class="seq-day">Day 14</div><div class="seq-action">Email Variant B<br>(Free pilot offer)</div></div>
+      </div>
+
+      <div class="outreach-section">
+        <div class="os-tabs">
+          <button class="os-tab active" onclick="switchChannel('mite', 'email', this)">📧 EMAIL</button>
+          <button class="os-tab" onclick="switchChannel('mite', 'phone', this)">📞 PHONE</button>
+          <button class="os-tab" onclick="switchChannel('mite', 'linkedin', this)">💼 LINKEDIN</button>
+          <button class="os-tab" onclick="switchChannel('mite', 'obj', this)">🛡 OBJECTIONS</button>
+        </div>
+
+        <div class="channel-content active" id="mite-email">
+
+          <div class="email-block">
+            <div class="eb-header">
+              <span class="eb-variant">VARIANT A — Enhanced · Send Day 1</span>
+              <button class="copy-btn" onclick="copyEmail(this, 'mite-va')">COPY</button>
+            </div>
+            <div class="eb-subject-row">
+              <div class="eb-subject-label">SUBJECT</div>
+              <div class="eb-subject" id="mite-va-subj">ScaleSync × Indus University AI Program — Partnership Proposal for MITE</div>
+            </div>
+            <div class="eb-body" id="mite-va">Dear Dr. Easwara Prasad,
+
+I'm Anand Shrivastava from ScaleSync — <span class="highlight-new">India's AI coaching agency, and official AI program partner to Indus University (NAAC A++, Category 1 by MHRD)</span>. We've recently completed a certified 5-day AI program at Indus that ran from foundational prompt engineering through applied AI deployment and a student hackathon.
+
+MITE's profile — NAAC A+, 4× NBA, NIRF Innovation Ranking, and MoU history with Siemens, Bosch, and Infosys — puts it in a different league from most institutions I approach. <span class="highlight-new">You clearly buy quality partnerships, not vendor workshops.</span> This is a different conversation.
+
+What a ScaleSync AI program brings to MITE:
+→ <span class="highlight-new">5-day university-certified AI program (or 2-day intensive)</span> — n8n, LLM APIs, workflow automation, real deployed projects
+→ <span class="highlight-new">AI Hackathon component — trackable as NIRF Innovation activity</span>
+→ MoU-backed, NBA collaboration documentation per VTU requirements
+→ Industry certificates per student — resume and LinkedIn ready
+→ No faculty preparation required — fully delivered by our team
+
+<span class="highlight-new">We're selecting partner institutions in the Mangalore–Moodabidri corridor for Q3 2026. MITE's profile is the strongest match we've seen in this region.</span>
+
+Would a 20-minute call this week make sense to discuss how this fits MITE's current semester plan?
+
+— Anand Shrivastava
+<span class="highlight-new">Google Certified GenAI Leader | Co-Founder, ScaleSync</span>
+AI Program Partner — Indus University (NAAC A++)
+scaleyukti.ai</div>
+          </div>
+
+          <div class="email-block">
+            <div class="eb-header">
+              <span class="eb-variant">VARIANT B — Day 14 Fallback</span>
+              <button class="copy-btn" onclick="copyEmail(this, 'mite-vb')">COPY</button>
+            </div>
+            <div class="eb-subject-row">
+              <div class="eb-subject-label">SUBJECT</div>
+              <div class="eb-subject" id="mite-vb-subj">One last thing for MITE's AI/ML students — free pilot available</div>
+            </div>
+            <div class="eb-body" id="mite-vb">Dr. Easwara Prasad,
+
+I sent an email two weeks ago about an AI automation program for MITE. I'll keep this brief.
+
+Product companies now actively filter for applied LLM automation skills. Most AI/ML graduates from even strong programs haven't deployed these in a real project context. <span class="highlight-new">Our Indus University partnership validates this — it's the exact gap we built the program to close.</span>
+
+I'd like to offer MITE a free pilot — 20 students, full 2-day program, zero cost or commitment. You evaluate quality. If placement impact is clear, we discuss a Q3 MoU.
+
+If this isn't the right time or person, one sentence pointing me to the right desk is all I need.
+
+— Anand | ScaleSync × Indus University
+scaleyukti.ai</div>
+          </div>
+
+        </div>
+
+        <div class="channel-content" id="mite-phone">
+          <div class="phone-block">
+            <div class="pb-header">
+              <span class="pb-label">📞 Phone Script — Day 5</span>
+              <span class="pb-target">08258-262695 to 99 · Under 90 seconds · Goal = call booking</span>
+            </div>
+            <div class="pb-body"><span class="pb-comment">// Call principal's office or T&P. Stay under 90 seconds. Do not pitch, just book a call.</span>
+
+[Opening]
+"Hello — could I speak with the T&P department or principal's office at MITE?
+
+I'm Anand Shrivastava from ScaleSync — <span class="pb-action">we're the AI program partner to Indus University and I had emailed Dr. Easwara Prasad last week</span> about a certified AI workshop partnership for your students.
+
+MITE runs some of the strongest AI/ML programs in Karnataka — <span class="pb-action">our program is specifically built to complement that with applied deployment skills that filter candidates at product company hiring.</span> We also have a hackathon component that's trackable for NIRF Innovation Ranking.
+
+[Ask]
+Who's the right person to speak to about industry training partnerships — the T&P head or the Innovation Cell?
+
+[If they connect you or ask more]
+<span class="pb-action">2-day or 5-day program. University-certified. NBA documentation included. Free pilot for first batch, no commitment needed. 15 minutes with the right person is all I need."</span>
+
+<span class="pb-comment">// After call: immediately follow up with email and LinkedIn message same day.</span></div>
+          </div>
+        </div>
+
+        <div class="channel-content" id="mite-linkedin">
+          <div class="linkedin-block">
+            <div class="lb-header">
+              <span class="lb-label">💼 LinkedIn — Connection Note (150 chars)</span>
+            </div>
+            <div class="lb-body">Hi, I run a certified AI program (Indus University partner) for engineering colleges — emailed about MITE. <span class="highlight-new">NAAC A+ + NIRF Innovation rank makes MITE our top pick in DK district.</span> Happy to connect.</div>
+          </div>
+          <div class="linkedin-block">
+            <div class="lb-header">
+              <span class="lb-label">💼 LinkedIn — Follow-Up After Connecting</span>
+            </div>
+            <div class="lb-body">Dr. Easwara Prasad, thanks for connecting.
+
+We're ScaleSync — <span class="highlight-new">India's AI coaching agency, certified program partner to Indus University (NAAC A++). Our 5-day program runs from prompt engineering to applied AI deployment, closing with a student hackathon.</span>
+
+For MITE specifically:
+→ Hackathon = NIRF Innovation activity trackable for ranking
+→ Full NBA collaboration documentation per batch
+→ Applied LLM automation — the layer on top of your existing AI/ML curriculum that product companies now filter for
+
+<span class="highlight-new">We're selecting Q3 2026 partner institutions in this corridor now. MITE is our first-choice anchor here.</span>
+
+Free pilot to evaluate quality, then MoU discussion. 15 minutes this week?
+
+— Anand Shrivastava | Google Certified GenAI Leader
+ScaleSync × Indus University</div>
+          </div>
+        </div>
+
+        <div class="channel-content" id="mite-obj">
+          <div class="obj-list">
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"We already have Infosys Campus Connect / UiPath / Siemens partnerships" <span class="caret">▼</span></div>
+              <div class="obj-a">Those are exactly the right kinds of partnerships — which is exactly why ScaleSync fits. Infosys CC and UiPath cover fundamentals and tool-specific training. We cover applied LLM automation and no-code orchestration with n8n and Make.com — the emerging deployment layer those tools don't teach. Complementary stack. Two days. Real student projects. Our Indus University partnership validates this is real, not another vendor workshop.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"What is ScaleSync? We haven't heard of you." <span class="caret">▼</span></div>
+              <div class="obj-a">Completely fair — we're based in Ahmedabad and focused on India's premium AI coaching market. We recently completed a 5-day certified AI program at Indus University (NAAC A++, Category 1 by MHRD) — from prompt engineering through an AI hackathon. That's our nearest institutional reference. I'm Anand Shrivastava, Google Certified GenAI Leader, and we work specifically with institutions that want real applied AI outcomes for students, not surface-level exposure. That's why MITE's profile stood out.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"Academic committee needs to approve this" <span class="caret">▼</span></div>
+              <div class="obj-a">A free pilot needs zero committee approval — it's an industry visit, not a curriculum change. Once your students demo 3 working AI automation projects and you have the hackathon output, you have the proof-of-concept for committee. We handle all MoU documentation after the pilot — NBA collaboration evidence, student certificates, everything. Committee approval becomes a formality, not a blocker.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"What's the cost?" <span class="caret">▼</span></div>
+              <div class="obj-a">We don't discuss pricing until we've confirmed the fit is right for both sides. Start with a free pilot — 20 students, no cost, no commitment. You see the program quality directly. After that, for a full MoU we structure it as a workshop registration fee collected from students — typically ₹900–₹1200/student depending on program length — so there's often zero departmental budget required. The 5-day university-certified program has a higher fee that reflects the credential value students receive.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"Our students already know Python and ML — is this relevant?" <span class="caret">▼</span></div>
+              <div class="obj-a">That's exactly why this works best with MITE's students. Students with Python and ML background build significantly more sophisticated automations — they move from basic n8n workflows straight to custom LLM API integrations with database backends. The workshop is more impactful the stronger the batch. The gap isn't knowledge — it's production deployment experience. That's what companies now test for in interviews.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ AIET ============ -->
+    <div class="lead-panel" id="panel-aiet">
+
+      <div class="lead-header">
+        <div>
+          <div class="lh-name">AIET — <em>Alva's Institute</em><br>of Engineering & Technology</div>
+          <div class="lh-meta">Mijar, Moodabidri · Principal: F. Peter Fernandes · Alva's Education Foundation</div>
+          <div class="lh-chips">
+            <span class="lh-chip accred">🏅 NBA CSE+ECE</span>
+            <span class="lh-chip group-chip">🏛 20+ Group Institutions</span>
+            <span class="lh-chip hot-chip">Aug 2026 Placement Fair</span>
+            <span class="lh-chip type">VTU Affiliated</span>
+            <span class="lh-chip type">144-Acre Campus</span>
+          </div>
+        </div>
+        <div class="score-ring">
+          <div class="score-big">7.0</div>
+          <div class="score-label">Intel Score</div>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <div class="score-breakdown">
+        <div class="sb-title">Score Breakdown — Why 7.0/10</div>
+        <div class="sb-row"><span class="sb-label">Group Scale Potential</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:95%; background:var(--green)"></div></div><span class="sb-val">9.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Principal Accessibility</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:80%; background:var(--orange)"></div></div><span class="sb-val">8/10</span></div>
+        <div class="sb-row"><span class="sb-label">Placement Urgency</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:85%; background:var(--orange)"></div></div><span class="sb-val">8.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Budget (Cost-conscious)</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:55%; background:var(--gold)"></div></div><span class="sb-val">5.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Accreditation Fit</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:75%; background:var(--orange)"></div></div><span class="sb-val">7.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Dr. Alva Group Play</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:100%; background:var(--green)"></div></div><span class="sb-val">10/10</span></div>
+      </div>
+
+      <div class="activity-box">
+        <div class="activity-title">Recent Activity & Tonality Research</div>
+        <div class="activity-items">
+          <div class="activity-item"><span class="ai-date">Aug 2026</span><span class="ai-text"><span class="ai-signal">16th Annual Placement Fair confirmed for August 2026</span> at Alva's campus — 300+ companies expected. Principal Fernandes is in active prep mode RIGHT NOW. This is the single best hook available.</span></div>
+          <div class="activity-item"><span class="ai-date">Active</span><span class="ai-text">AIET's Facebook page (7.9k likes) is their most active channel — they post <span class="ai-signal">events, student achievements, and campus news</span> regularly. Comment on or reference a recent post for authentic connection.</span></div>
+          <div class="activity-item"><span class="ai-date">Ongoing</span><span class="ai-text">Dr. Mohan Alva built a 20+ institution empire around <span class="ai-signal">"affordable quality education" and holistic development</span>. AIET inherits this culture: value-driven, student-outcome-focused, not prestige-hungry.</span></div>
+          <div class="activity-item"><span class="ai-date">Tonality</span><span class="ai-text">Mr. Fernandes is approachable via direct email (principalaiet08@gmail.com is a Gmail, not institutional). This signals <span class="ai-signal">personal, direct communication style preferred</span> — not formal bureaucratic channels.</span></div>
+          <div class="activity-item"><span class="ai-date">Culture</span><span class="ai-text">Alva's group culture values <span class="ai-signal">relationship over transaction</span>. Mention respect for Dr. Alva's mission in your email — not sycophantically, but genuinely acknowledging the foundation's vision signals cultural alignment.</span></div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <div class="tips-title">🎯 Conversion Tips — How AIET Likes to Be Approached</div>
+        <ul class="tips-list">
+          <li><strong>Lead with the August 2026 placement fair urgency</strong> — "students with AI automation projects certified before the fair will stand out to the 300+ companies attending." This is a time-bound hook, not a generic pitch.</li>
+          <li>AIET is cost-conscious. Never lead with price. Frame everything as student-outcome-first, then reveal the free pilot makes this zero-risk.</li>
+          <li>The group play is the long game — mention that you'd love to discuss a group arrangement across Alva's Foundation campuses after the AIET pilot, but only if the relationship is warm.</li>
+          <li>Mr. Fernandes uses Gmail for the principal email — he's accessible and direct. Don't over-formalize your language. Warm, professional, respectful.</li>
+          <li>Reference Alva's mission: "affordable quality education" — showing you understand their institutional DNA creates instant alignment.</li>
+        </ul>
+      </div>
+
+      <div class="sequence-row">
+        <div class="seq-step active-step"><div class="seq-circle">D1</div><div class="seq-day">Day 1</div><div class="seq-action">Email Variant A<br>(Placement Fair hook)</div></div>
+        <div class="seq-step"><div class="seq-circle">D3</div><div class="seq-day">Day 3</div><div class="seq-action">FB/LinkedIn<br>(page engagement)</div></div>
+        <div class="seq-step"><div class="seq-circle">D5</div><div class="seq-day">Day 5</div><div class="seq-action">Phone Call<br>(direct to principal)</div></div>
+        <div class="seq-step"><div class="seq-circle">D8</div><div class="seq-day">Day 8</div><div class="seq-action">LinkedIn Message<br>(group angle)</div></div>
+        <div class="seq-step"><div class="seq-circle">D14</div><div class="seq-day">Day 14</div><div class="seq-action">Email Variant B<br>(Free pilot final)</div></div>
+      </div>
+
+      <div class="outreach-section">
+        <div class="os-tabs">
+          <button class="os-tab active" onclick="switchChannel('aiet', 'email', this)">📧 EMAIL</button>
+          <button class="os-tab" onclick="switchChannel('aiet', 'phone', this)">📞 PHONE</button>
+          <button class="os-tab" onclick="switchChannel('aiet', 'linkedin', this)">💼 LINKEDIN</button>
+          <button class="os-tab" onclick="switchChannel('aiet', 'obj', this)">🛡 OBJECTIONS</button>
+        </div>
+
+        <div class="channel-content active" id="aiet-email">
+          <div class="email-block">
+            <div class="eb-header">
+              <span class="eb-variant">VARIANT A — Enhanced · Send Day 1</span>
+              <button class="copy-btn" onclick="copyEmail(this, 'aiet-va')">COPY</button>
+            </div>
+            <div class="eb-subject-row">
+              <div class="eb-subject-label">SUBJECT</div>
+              <div class="eb-subject">AI Program Partnership for AIET — Before Your August Placement Fair</div>
+            </div>
+            <div class="eb-body" id="aiet-va">Dear Mr. Fernandes,
+
+I'm Anand Shrivastava from ScaleSync — <span class="highlight-new">India's AI coaching agency and official program partner to Indus University (NAAC A++, Category 1 by MHRD)</span>. I'm reaching out specifically because of AIET's August 2026 Placement Fair.
+
+<span class="highlight-new">With 300+ companies attending, students who can demonstrate AI automation projects — real deployed workflows, not coursework — will have a tangible edge over candidates from other campuses. We can have a certified batch ready before the fair.</span>
+
+What a ScaleSync program brings to AIET:
+→ University-certified AI program (Indus University certification) — 2-day or 5-day format
+→ Students build 3 real AI automation projects they can show companies at the fair
+→ Full NBA collaboration documentation for AIET's accreditation records
+→ Industry certificate per student — LinkedIn-ready before placements begin
+→ <span class="highlight-new">Zero faculty preparation required — fully delivered, only 1 point-of-contact needed on your side</span>
+
+Alva's Education Foundation's mission of affordable quality education that directly translates to student outcomes is exactly the context in which this program delivers — practical, measurable, student-first.
+
+Free pilot for first 20 students before any commitment. Could we schedule 20 minutes this week?
+
+— Anand Shrivastava
+<span class="highlight-new">Google Certified GenAI Leader | Co-Founder, ScaleSync</span>
+AI Program Partner — Indus University (NAAC A++)
+scaleyukti.ai</div>
+          </div>
+
+          <div class="email-block">
+            <div class="eb-header">
+              <span class="eb-variant">VARIANT B — Day 14 · Group Angle</span>
+              <button class="copy-btn" onclick="copyEmail(this, 'aiet-vb')">COPY</button>
+            </div>
+            <div class="eb-subject-row">
+              <div class="eb-subject-label">SUBJECT</div>
+              <div class="eb-subject">Free pilot for AIET + group arrangement for Alva's Foundation</div>
+            </div>
+            <div class="eb-body" id="aiet-vb">Mr. Fernandes,
+
+Last follow-up. We run a university-certified AI automation program (Indus University partner) — 2-day intensive, students build real projects.
+
+<span class="highlight-new">Given AIET is the engineering flagship of Alva's Foundation, I'd love to start with a free 20-student pilot here — then explore a group arrangement across Alva's campuses if the quality is clear. One relationship, multiple campuses.</span>
+
+NBA documentation included per batch. Free to start, no commitment.
+
+Worth a quick call?
+
+— Anand | ScaleSync × Indus University | scaleyukti.ai</div>
+          </div>
+        </div>
+
+        <div class="channel-content" id="aiet-phone">
+          <div class="phone-block">
+            <div class="pb-header">
+              <span class="pb-label">📞 Phone Script — Day 5</span>
+              <span class="pb-target">08258-262724/25 or +91 8050585606 · Goal = Mr. Fernandes or Innovation Cell</span>
+            </div>
+            <div class="pb-body"><span class="pb-comment">// Lead with the August placement fair — it's the strongest hook AIET has right now.</span>
+
+"Hello — could I speak with Mr. Peter Fernandes or the Innovation Cell at AIET Moodabidri?
+
+I'm Anand from ScaleSync — <span class="pb-action">AI automation agency, and program partner to Indus University. I had emailed about a student AI certification program ahead of AIET's August placement fair.</span>
+
+With 300+ companies expected at the fair, students who can show real AI automation projects will stand out. <span class="pb-action">We can certify a batch before August — university-backed certificate, real deployed projects, NBA documentation included.</span>
+
+Is Mr. Fernandes available for a 15-minute call? Or who handles industry training partnerships in the innovation cell?
+
+[If asked about cost]
+Free pilot first — 20 students, zero cost. No commitment. Let the outcomes speak."</div>
+          </div>
+        </div>
+
+        <div class="channel-content" id="aiet-linkedin">
+          <div class="linkedin-block">
+            <div class="lb-header">
+              <span class="lb-label">💼 Facebook/LinkedIn — AIET Page Engagement First</span>
+            </div>
+            <div class="lb-body"><span class="highlight-new">STRATEGY: AIET's primary social channel is Facebook (7.9k likes). Like and comment on their most recent placement or event post BEFORE sending a connection request to the principal. This creates name recognition before the formal outreach.</span>
+
+CONNECTION NOTE (LinkedIn to Mr. Fernandes):
+Hi Mr. Fernandes, I run a university-certified AI program (Indus University partner) — <span class="highlight-new">emailed about a partnership ahead of AIET's August placement fair.</span> NBA documentation included. Happy to connect.
+
+FOLLOW-UP MESSAGE:
+Hi Mr. Fernandes, thanks for connecting.
+
+ScaleSync runs a certified AI automation program — <span class="highlight-new">Indus University (NAAC A++) is our institutional partner.</span> We've just completed a 5-day program there covering prompt engineering, applied AI deployment, and a student hackathon.
+
+For AIET: a certified batch before August's placement fair gives students real projects — deployed AI automations — to demo to the 300+ companies attending. NBA collaboration documentation per batch.
+
+Alva's Foundation's mission of quality student outcomes is exactly what this delivers. Free pilot for first batch. 20 minutes this week?
+
+— Anand | Google Certified GenAI Leader | ScaleSync</div>
+          </div>
+        </div>
+
+        <div class="channel-content" id="aiet-obj">
+          <div class="obj-list">
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"₹900/student is expensive for our students" <span class="caret">▼</span></div>
+              <div class="obj-a">Understood — and this is why we structure it as a student registration fee, not a departmental cost. Students pay it themselves because they receive a university-backed certificate they can show on their LinkedIn and CV. It's an investment in their placement outcome, not a college expense. For the free pilot, there's literally zero cost to evaluate first.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"We do internal workshops / we have guest lectures" <span class="caret">▼</span></div>
+              <div class="obj-a">Internal workshops are great for exposure. What's different here is the certificate — it's backed by Indus University (NAAC A++), not just AIET's internal record. Students can show it on LinkedIn and it carries an institutional credibility that a guest lecture or internal session can't. Also, the hackathon component creates projects students can actually demonstrate — not just attendance certificates.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"Can we get a group rate across Alva's campuses?" <span class="caret">▼</span></div>
+              <div class="obj-a">Absolutely — that's the natural next step after the AIET pilot confirms quality. A group arrangement across AIET and Alva's College (and any other Alva's Foundation campus) gives both campuses a standardised, discounted program with consistent certification. The pilot is the first step — let's get that done and then structure the group deal with Dr. Alva's team.</div>
+            </div>
+            <div class="obj-item">
+              <div class="obj-q" onclick="toggleObj(this)">"We need to check with the chairman" <span class="caret">▼</span></div>
+              <div class="obj-a">Of course — and a free pilot is the cleanest way to bring Dr. Alva's team a recommendation. You're not asking for approval to sign a contract — you're saying "we ran a free program for 20 students and here are the outcomes." That's a much easier conversation to have with the chairman than a cold proposal. Let's do the pilot first.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ YIT ============ -->
+    <div class="lead-panel" id="panel-yit">
+
+      <div class="lead-header">
+        <div>
+          <div class="lh-name">YIT — <em>Yenepoya Institute</em><br>of Technology</div>
+          <div class="lh-meta">Thodar, Moodabidri · Principal: Prof. Dr. Abdul Kareem · T&P-Focused</div>
+          <div class="lh-chips">
+            <span class="lh-chip type">VTU · AICTE Approved</span>
+            <span class="lh-chip hot-chip">VAST Training Active</span>
+            <span class="lh-chip type">CS/IT/AIML Programs</span>
+            <span class="lh-chip group-chip">Yenepoya Group</span>
+          </div>
+        </div>
+        <div class="score-ring">
+          <div class="score-big">6.5</div>
+          <div class="score-label">Intel Score</div>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:65%; background: var(--gold)"></div></div>
+        </div>
+      </div>
+
+      <div class="score-breakdown">
+        <div class="sb-title">Score Breakdown — Why 6.5/10</div>
+        <div class="sb-row"><span class="sb-label">T&P Alignment</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:90%; background:var(--green)"></div></div><span class="sb-val">9/10</span></div>
+        <div class="sb-row"><span class="sb-label">LinkedIn Activity</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:75%; background:var(--orange)"></div></div><span class="sb-val">7.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Budget Capacity</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:50%; background:var(--gold)"></div></div><span class="sb-val">5/10</span></div>
+        <div class="sb-row"><span class="sb-label">Decision Speed</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:55%; background:var(--gold)"></div></div><span class="sb-val">5.5/10</span></div>
+        <div class="sb-row"><span class="sb-label">AIML Program Fit</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:80%; background:var(--orange)"></div></div><span class="sb-val">8/10</span></div>
+        <div class="sb-row"><span class="sb-label">Scale Potential</span><div class="sb-bar-wrap"><div class="sb-bar" style="width:50%; background:var(--gold)"></div></div><span class="sb-val">5/10</span></div>
+      </div>
+
+      <div class="activity-box">
+        <div class="activity-title">Recent Activity & Tonality Research</div>
+        <div class="activity-items">
+          <div class="activity-item"><span class="ai-date">Active</span><span class="ai-text">YIT has an <span class="ai-signal">active LinkedIn company page</span> — they post about placements, campus events, and faculty activities. LinkedIn is the primary channel here alongside email.</span></div>
+          <div class="activity-item"><span class="ai-date">Ongoing</span><span class="ai-text">YIT is implementing <span class="ai-signal">VAST training program actively</span> — Verbal, Aptitude, Soft Skills, Technical. T&P is investing in placement infrastructure now, making them receptive to complementary programs.</span></div>
+          <div class="activity-item"><span class="ai-date">2025–26</span><span class="ai-text">YIT is hiring CS/IT/AIML faculty — this signals <span class="ai-signal">active investment phase</span>. Budget is being allocated to new programs. Right time to approach.</span></div>
+          <div class="activity-ite
