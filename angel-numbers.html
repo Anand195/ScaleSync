@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Angel Numbers 0001-9999 - Gujarati meaning, Vedic Anka Shastra, life impact ane universe nu sanket">
+<title>✨ Angel Numbers 0001-9999 | Gujarati Guide</title>
+<style>
+  :root{
+    --bg1:#0b0d2a; --bg2:#1a1040; --card:rgba(255,255,255,.06);
+    --card-border:rgba(212,175,55,.35); --text:#f0ead6; --muted:#b9b3a0;
+    --gold:#d4af37; --gold-soft:#e8c96a; --accent:#9b7bde;
+    --input-bg:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.5);
+    --chip:rgba(212,175,55,.12);
+  }
+  body.light{
+    --bg1:#fdf8ec; --bg2:#f3e7cf; --card:rgba(255,255,255,.75);
+    --card-border:rgba(160,120,20,.35); --text:#2d2416; --muted:#6d5f45;
+    --gold:#a07814; --gold-soft:#8a6a10; --accent:#6b4fae;
+    --input-bg:rgba(255,255,255,.9); --shadow:rgba(150,120,60,.25);
+    --chip:rgba(160,120,20,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:Georgia,'Noto Serif',serif;
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 100%) fixed;
+    color:var(--text); min-height:100vh; transition:background .5s,color .5s;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:12px 14px 60px}
+  header{text-align:center;padding:18px 0 10px}
+  header h1{font-size:1.45rem;color:var(--gold);letter-spacing:.5px;text-shadow:0 0 18px rgba(212,175,55,.35)}
+  header p{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .topbar{display:flex;justify-content:flex-end;padding-top:10px}
+  #themeBtn{
+    background:var(--card);border:1px solid var(--card-border);color:var(--text);
+    border-radius:50%;width:44px;height:44px;font-size:1.3rem;cursor:pointer;
+    box-shadow:0 2px 10px var(--shadow);transition:transform .3s;
+  }
+  #themeBtn:active{transform:rotate(180deg)}
+  .searchbox{position:sticky;top:8px;z-index:5;margin:14px 0 4px}
+  .searchrow{display:flex;gap:8px;align-items:stretch}
+  .searchrow input{flex:1;min-width:0}
+  #goBtn{
+    flex:none;width:56px;border-radius:16px;font-size:1.3rem;cursor:pointer;
+    background:linear-gradient(150deg,var(--gold) 0%,var(--gold-soft) 100%);
+    border:1.5px solid var(--card-border);box-shadow:0 4px 20px var(--shadow);
+    transition:transform .15s;
+  }
+  #goBtn:active{transform:scale(.92)}
+  .searchbox input{
+    width:100%;padding:15px 18px;font-size:1.15rem;border-radius:16px;
+    border:1.5px solid var(--card-border);background:var(--input-bg);color:var(--text);
+    outline:none;box-shadow:0 4px 20px var(--shadow);backdrop-filter:blur(8px);
+    font-family:inherit;letter-spacing:2px;
+  }
+  .searchbox input::placeholder{color:var(--muted);letter-spacing:normal;font-size:.95rem}
+  .hint{font-size:.78rem;color:var(--muted);text-align:center;margin:8px 0}
+  #suggest{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+  .chip{
+    background:var(--chip);border:1px solid var(--card-border);color:var(--gold-soft);
+    padding:9px 16px;border-radius:22px;font-size:1.02rem;cursor:pointer;
+    letter-spacing:2px;transition:transform .15s;user-select:none;
+  }
+  .chip:active{transform:scale(.93)}
+  #card{margin-top:16px}
+  .numcard{
+    background:var(--card);border:1px solid var(--card-border);border-radius:20px;
+    padding:20px 16px;box-shadow:0 8px 30px var(--shadow);backdrop-filter:blur(10px);
+    animation:fadeUp .45s ease;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .numtitle{text-align:center;margin-bottom:6px}
+  .numtitle .big{font-size:2.6rem;color:var(--gold);letter-spacing:8px;text-shadow:0 0 24px rgba(212,175,55,.4)}
+  .numtitle .sub{font-size:.9rem;color:var(--muted);margin-top:2px}
+  .section{margin-top:18px;padding-top:14px;border-top:1px dashed var(--card-border)}
+  .sechead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .sechead h3{font-size:1.02rem;color:var(--gold-soft);flex:1}
+  .sechead .emo{font-size:1.25rem}
+  .speak{
+    background:none;border:1px solid var(--card-border);color:var(--gold-soft);
+    border-radius:50%;width:38px;height:38px;font-size:1rem;cursor:pointer;flex:none;
+  }
+  .speak.speaking{background:var(--chip);animation:pulse 1s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(212,175,55,.15)}}
+  .section p{font-size:.98rem;line-height:1.7;color:var(--text)}
+  .section p strong{color:var(--gold-soft)}
+  .powergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  @media(min-width:600px){.powergrid{grid-template-columns:repeat(3,1fr)}}
+  .powercard{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:14px 8px;cursor:pointer;text-align:center;color:var(--text);
+    font-family:inherit;box-shadow:0 4px 14px var(--shadow);backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;gap:4px;transition:transform .15s;
+  }
+  .powercard:active{transform:scale(.95)}
+  .powercard .pemo{font-size:1.5rem}
+  .powercard .pnum{font-size:1.3rem;color:var(--gold);letter-spacing:4px}
+  .powercard .ptag{font-size:.72rem;color:var(--muted)}
+  .ytbtn{
+    display:block;text-align:center;padding:13px 16px;border-radius:14px;
+    background:var(--chip);border:1px solid var(--card-border);color:var(--gold-soft);
+    text-decoration:none;font-size:.98rem;
+  }
+  .ytbtn:active{transform:scale(.97)}
+  footer{margin-top:28px;text-align:center;font-size:.72rem;color:var(--muted);line-height:1.6}
+  .empty{text-align:center;color:var(--muted);margin-top:40px;font-size:.95rem;line-height:1.8}
+  .empty .bigemo{font-size:3rem;display:block;margin-bottom:10px}
+  @media(min-width:600px){
+    header h1{font-size:1.9rem}
+    .numtitle .big{font-size:3.4rem}
+    .section p{font-size:1.05rem}
+  }
+  @media(min-width:1000px){.wrap{max-width:860px}}
+  @media(prefers-reduced-motion:reduce){
+    .numcard{animation:none}
+    .speak.speaking{animation:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+  <div class="topbar"><button id="themeBtn" title="Theme badlo" aria-label="Theme toggle">☀️</button></div>
+  <header>
+    <h1>✨ Angel Numbers ✨</h1>
+    <p>0001 thi 9999 — Gujarati Meaning • Vedic Anka Shastra • Universe nu Sanket</p>
+  </header>
+
+  <form class="searchbox" id="sform" role="search" action="#" novalidate>
+    <div class="searchrow">
+      <input id="q" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+             enterkeyhint="search" placeholder="Number type karo... (jem ke 1, 11, 1111)"
+             autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Angel number search">
+      <button type="submit" id="goBtn" aria-label="Search">🔍</button>
+    </div>
+  </form>
+  <div class="hint">1 type karsho to 0001, 0010, 0100, 1000 jeva options niche dekhashe 👇</div>
+  <div id="suggest"></div>
+  <div id="card"></div>
+
+  <footer>
+    🙏 Aa guide Western Angel Number numerology + Vedic Anka Shastra (1=Surya, 2=Chandra, 3=Guru, 4=Rahu,
+    5=Budh, 6=Shukra, 7=Ketu, 8=Shani, 9=Mangal) nu sangam che.<br>
+    Spiritual guidance ane atma-chintan mate — qualified jyotishi ni consultation no substitute nathi.
+  </footer>
+</div>
+
+<script>
+/*CORE-START*/
+var ROOT_MEANING={
+ 1:"naya shuruaat, leadership ane khud par vishwas nu number che. Aatlu matlab ke koi navi shuruaat thai rahi che ya thavani che.",
+ 2:"balance, partnership ane sambandho nu number che. Sahkar ane patience thi vastu sudhri chhe.",
+ 3:"creativity, self-expression ane khushi nu number che. Vichar ne bahar lavo ane joy share karo tevo sanket.",
+ 4:"mehnat, stability ane structure nu number che. Solid foundation banavva nu ane practical rehvani vaat.",
+ 5:"badlav, freedom ane adventure nu number che. Life ma navi tako ane movement aavi rahyu che.",
+ 6:"ghar, parivar ane jababdari nu number che. Prem, care ane balance sambandho ma zaruri che.",
+ 7:"gyan, spirituality ane introspection nu number che. Andar jai ne satya sodhvani vaat, wisdom nu sanket.",
+ 8:"safalta, paiso ane authority nu number che. Karma ane abundance sathe jodayelu, hard work no result.",
+ 9:"puri thai, seva ane humanity nu number che. Ek chapter band thai bijo shuru thava no sanket, letting go.",
+ 11:"Master Number 11 - Intuition ane spiritual jagruti nu high-vibration number che. Insight ane enlightenment ni nishani.",
+ 22:"Master Number 22 - 'Master Builder' che. Moto sapna ne practical reality ma badalva ni shakti aapnu number.",
+ 33:"Master Number 33 - 'Master Teacher' che. Divine creativity, healing ane compassionate seva nu sanket."
+};
+var VEDIC_MEANING={
+ 1:"**Surya (Sun)** no ank che. Surya atma, authority, pita ane sarkar/leadership no karak che. Aa ank confidence, tej ane samman aape che - pan ego thi bachvu.",
+ 2:"**Chandra (Moon)** no ank che. Chandra man, emotions, mata ane manasik shanti no karak che. Aa ank sensitivity ane intuition aape che - pan mood swings thi savdhan.",
+ 3:"**Guru (Jupiter)** no ank che. Guru gyan, dharma, bhagya ane expansion no karak che. Aa ank sauthi shubh manay che - vidya, santan ane aashirwad no sanket.",
+ 4:"**Rahu** no ank che. Rahu sudden badlav, unconventional rasto ane material desires no karak che. Aa ank achanak utar-chadhav lave che - pan out-of-the-box success pan aapi shake.",
+ 5:"**Budh (Mercury)** no ank che. Budh buddhi, vani, business ane communication no karak che. Aa ank vyapar ane negotiation ma bahu favorable manay che.",
+ 6:"**Shukra (Venus)** no ank che. Shukra prem, sundarta, kala, luxury ane vaivahik sukh no karak che. Aa ank bhog-vilas ane relationships ma madhurta lave che.",
+ 7:"**Ketu** no ank che. Ketu moksha, detachment, spirituality ane purva-janma na karma no karak che. Aa ank sansarik cheezo thi upar uthine adhyatmik unnati no sanket che.",
+ 8:"**Shani (Saturn)** no ank che. Shani karma, discipline, nyay ane dhiraj no karak che. Aa ank slow pan pakka results aape che - mehnat karnara ne Shani kyarey nirash nathi karta.",
+ 9:"**Mangal (Mars)** no ank che. Mangal urja, sahas, bhai-bandhu ane action no karak che. Aa ank himmat ane fighting spirit aape che - pan gussa par control rakhvo."
+};
+var DIGIT_FLAVOR={
+ 0:"infinite possibility ane spiritual connection",1:"naya start ane individuality",
+ 2:"sambandh ane cooperation",3:"creativity ane communication",4:"stability ane hard work",
+ 5:"freedom ane change",6:"ghar-parivar ane care",7:"wisdom ane spirituality",
+ 8:"paiso ane success",9:"completion ane seva"
+};
+var LIFE_DOMAIN={
+ 1:"career ane naya projects",2:"relationships ane partnership",3:"creative kaam ane social life",
+ 4:"job/business ni stability",5:"travel, naya opportunities ane freedom",6:"family ane ghar nu vatavaran",
+ 7:"mental peace, health ane spiritual growth",8:"paiso, business ane authority position",
+ 9:"old cheezo thi mukti ane naya adhyay",11:"intuition, spiritual path ane soul connection",
+ 22:"moti yojna ane long-term goals",33:"healing, teaching ane bijao ni seva"
+};
+var UNIVERSE_MSG={
+ 1:"Universe kahe che ke - himmat rakh, tara navi shuruaat sachi disha ma che, aage vadh.",
+ 2:"Universe kahe che ke - patience rakh, sathe made to sambandho ane teamwork ma balance aavshe.",
+ 3:"Universe kahe che ke - tara vichar/talent ne chhupavish nahi, khullo mukine world sathe share kar.",
+ 4:"Universe kahe che ke - mehnat continue rakh, foundation majbut kar, result time sathe malshe.",
+ 5:"Universe kahe che ke - dar rakhya vagar badlav ne accept kar, naya opportunity taro j che.",
+ 6:"Universe kahe che ke - ghar/parivar ane potana logo par dhyan aap, prem thi j sukoon malshe.",
+ 7:"Universe kahe che ke - thoda andar jo, dhyan/introspection kar, jawab bahar nahi andar j che.",
+ 8:"Universe kahe che ke - tari mehnat nu fal safalta ane paiso na rupe hamna j malvanu che.",
+ 9:"Universe kahe che ke - jenu kaam thai gayu ene java de, naya adhyay mate jagya khali kar.",
+ 11:"Universe kahe che ke - tari intuition par vishwas rakh, spiritual sign tara mate j che.",
+ 22:"Universe kahe che ke - tara moto sapna ne aajej ek practical step thi shuru kar.",
+ 33:"Universe kahe che ke - tari andar ni compassion ane gyan bijao ne madad karva vapar."
+};
+var PATTERN_NOTE={
+ repeater:"Aa number ma badha digit same che, etle iska core energy khoob j amplify (booster) thai chhe - matlab sanket bahu strong ane clear che.",
+ mirror:"Aa number mirror/palindrome pattern (jem abba) ma che, etle life ma balance ane 'give-and-take' no sanket che.",
+ ascending:"Aa number ascending sequence che (digit vadhta jai che), etle growth, progress ane forward movement no sanket che.",
+ descending:"Aa number descending sequence che (digit ghatta jai che), etle release, letting go ane simplification no sanket che.",
+ pair:"Aa number ma do-do digit ni pair (aabb pattern) che, etle be alag energy vacche harmony banavani vaat che.",
+ alternating:"Aa number alternating pattern (abab) ma che, etle life ma ek rhythm/cycle chaltu hovani nishani che.",
+ normal:"Aa number no pattern mix che, etle iska message digit combination na overall vibration thi j nikde che."
+};
+
+function digitsOf(n){var s=String(n).padStart(4,"0");return[+s[0],+s[1],+s[2],+s[3]];}
+function detectPattern(d){
+ if(d[0]===d[1]&&d[1]===d[2]&&d[2]===d[3])return"repeater";
+ if(d[0]===d[3]&&d[1]===d[2])return"mirror";
+ if(d[0]===d[1]&&d[2]===d[3]&&d[0]!==d[2])return"pair";
+ if(d[0]===d[2]&&d[1]===d[3]&&d[0]!==d[1])return"alternating";
+ if(d[0]+1===d[1]&&d[1]+1===d[2]&&d[2]+1===d[3])return"ascending";
+ if(d[0]-1===d[1]&&d[1]-1===d[2]&&d[2]-1===d[3])return"descending";
+ return"normal";
+}
+function rootNumber(d,pattern){
+ if(pattern==="repeater")return d[0];
+ var t=d[0]+d[1]+d[2]+d[3];
+ while(t>9&&t!==11&&t!==22&&t!==33){t=String(t).split("").reduce(function(a,c){return a+ +c;},0);}
+ return t;
+}
+function secondaryDigit(d){
+ var cnt={};d.forEach(function(x){cnt[x]=(cnt[x]||0)+1;});
+ var cand=Object.keys(cnt).map(Number).filter(function(x){return x!==0;});
+ if(!cand.length)cand=Object.keys(cnt).map(Number);
+ cand.sort(function(a,b){return cnt[b]-cnt[a]||b-a;});
+ return cand[0];
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function buildEntry(n){
+ var d=digitsOf(n),pattern=detectPattern(d),root=rootNumber(d,pattern),sec=secondaryDigit(d);
+ var vroot=root>9?String(root).split("").reduce(function(a,c){return a+ +c;},0):root;
+ var num=String(n).padStart(4,"0");
+ var col2="**"+num+"** nu root number **"+root+"** che - "+ROOT_MEANING[root]+
+  " Iska sathe "+DIGIT_FLAVOR[sec]+" ni chhanp pan bhaleli che (digit "+sec+" ni asar thi). "+PATTERN_NOTE[pattern];
+ var col3="Vedic Anka Shastra mujab aa number no mulank **"+vroot+"** che, je "+VEDIC_MEANING[vroot];
+ if(root>9)col3+=" (Western system ma aa Master Number "+root+" che, pan Vedic ma mulank "+vroot+" ginay che.)";
+ var col4="Aa number tamara **"+LIFE_DOMAIN[root]+"** par sauthi vadhare asar karshe. "+
+  "Jyare aa number vaar-vaar dekhay to samjo ke e area ma dhyan devani jarur che. "+
+  cap(DIGIT_FLAVOR[sec])+" sathe jodayelo vishay pan life ma highlight thashe.";
+ var col5=UNIVERSE_MSG[root]+" Tame aa "+num+" number vaar-vaar joi rahya cho etle universe/angels "+
+  "tamne ek clear sanket aapva mangta che - dhyan rakhjo ane potana intuition par bharoso rakhjo.";
+ return{num:num,root:root,vroot:vroot,pattern:pattern,angel:col2,vedic:col3,impact:col4,universe:col5};
+}
+/*CORE-END*/
+
+var GRAHA_EMOJI={1:"☀️",2:"🌙",3:"🪐",4:"🐍",5:"💬",6:"💖",7:"🕉️",8:"⚖️",9:"🔥"};
+var ROOT_EMOJI={1:"🌅",2:"🤝",3:"🎨",4:"🏔️",5:"🦋",6:"🏠",7:"🧘",8:"💰",9:"🌈",11:"🔮",22:"🏗️",33:"🙏"};
+
+function mdToHtml(s){
+ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+         .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+}
+
+/* ---------- Search & suggestions ---------- */
+var qInput=document.getElementById("q"),suggEl=document.getElementById("suggest"),cardEl=document.getElementById("card");
+
+function uniquePerms(chars){
+ var out=new Set();
+ (function rec(rem,cur){
+  if(!rem.length){out.add(cur);return;}
+  var seen=new Set();
+  for(var i=0;i<rem.length;i++){
+   if(seen.has(rem[i]))continue;seen.add(rem[i]);
+   rec(rem.slice(0,i).concat(rem.slice(i+1)),cur+rem[i]);
+  }
+ })(chars,"");
+ return Array.from(out);
+}
+function suggestions(q){
+ var res=[],seen=new Set();
+ if(q.length<=4){
+  var chars=q.split("");while(chars.length<4)chars.push("0");
+  uniquePerms(chars).sort().forEach(function(s){
+   if(s!=="0000"&&!seen.has(s)){seen.add(s);res.push(s);}
+  });
+ }
+ for(var n=1;n<=9999&&res.length<24;n++){
+  var s=String(n).padStart(4,"0");
+  if(s.indexOf(q)!==-1&&!seen.has(s)){seen.add(s);res.push(s);}
+ }
+ return res.slice(0,24);
+}
+function renderSuggest(q){
+ suggEl.innerHTML="";
+ if(!q)return;
+ suggestions(q).forEach(function(s){
+  var b=document.createElement("button");
+  b.className="chip";b.textContent=s;
+  b.onclick=function(){qInput.value=s;showNumber(s);suggEl.innerHTML="";};
+  suggEl.appendChild(b);
+ });
+}
+function showNumber(numStr){
+ var n=parseInt(numStr,10);
+ if(!n||n<1||n>9999){cardEl.innerHTML='<div class="empty"><span class="bigemo">🙏</span>0001 thi 9999 vachhe no number j valid che.</div>';return;}
+ var e=buildEntry(n);
+ var sections=[
+  {emo:"✨",title:"Angel Number Meaning "+(ROOT_EMOJI[e.root]||""),text:e.angel},
+  {emo:GRAHA_EMOJI[e.vroot]||"🪐",title:"Vedic Anka Shastra (Mulank "+e.vroot+")",text:e.vedic},
+  {emo:"🌟",title:"Life Impact — Jivan par Asar",text:e.impact},
+  {emo:"🌌",title:"Universe nu Sanket",text:e.universe}
+ ];
+ var html='<div class="numcard"><div class="numtitle"><div class="big">'+e.num+'</div>'+
+  '<div class="sub">Root '+e.root+' '+(ROOT_EMOJI[e.root]||"")+' • Mulank '+e.vroot+' '+(GRAHA_EMOJI[e.vroot]||"")+'</div></div>';
+ sections.forEach(function(s,i){
+  html+='<div class="section"><div class="sechead"><span class="emo">'+s.emo+'</span><h3>'+s.title+'</h3>'+
+   (ttsOK?'<button class="speak" data-i="'+i+'" aria-label="Sambhalo">🔊</button>':'')+
+   '</div><p>'+mdToHtml(s.text)+'</p></div>';
+ });
+ // https universal link: Android/iPhone par YouTube app auto-open thay, nahi to browser
+ var ytQ=encodeURIComponent("angel number "+e.num+" meaning in gujarati hindi");
+ html+='<div class="section"><a class="ytbtn" target="_blank" rel="noopener" '+
+  'href="https://www.youtube.com/results?search_query='+ytQ+'">📺 YouTube par '+e.num+' na videos juo</a></div>';
+ html+='</div>';
+ cardEl.innerHTML=html;
+ if(ttsOK){
+  cardEl.querySelectorAll(".speak").forEach(function(btn){
+   btn.onclick=function(){speakText(sections[+btn.dataset.i].text,btn);};
+  });
+ }
+ try{window.scrollTo({top:0,behavior:"smooth"});}catch(_e){window.scrollTo(0,0);}
+}
+/* ---------- Default home: most powerful angel numbers ---------- */
+var POWERFUL=[
+ {n:"1111",t:"Manifestation no king 👑"},{n:"2222",t:"Balance ane harmony"},
+ {n:"3333",t:"Master Teacher energy"},{n:"4444",t:"Angels tamari sathe"},
+ {n:"5555",t:"Moto badlav aavi rahyo"},{n:"6666",t:"Ghar-parivar nu balance"},
+ {n:"7777",t:"Divine luck ane wisdom"},{n:"8888",t:"Abundance ane paiso"},
+ {n:"9999",t:"Ek adhyay puro thay che"},{n:"1234",t:"Progress no sanket"},
+ {n:"1212",t:"Sachi disha par cho"},{n:"0707",t:"Spiritual awakening"}
+];
+function showHome(){
+ var html='<div class="empty" style="margin-top:22px"><span class="bigemo">🔮</span>'+
+  'Tamne je number vaar-vaar dekhay che e upar type karo,<br>athva niche na powerful angel numbers explore karo 👇</div>'+
+  '<div class="powergrid">';
+ POWERFUL.forEach(function(p){
+  var e=buildEntry(parseInt(p.n,10));
+  html+='<button class="powercard" data-n="'+p.n+'">'+
+   '<span class="pemo">'+(GRAHA_EMOJI[e.vroot]||"✨")+'</span>'+
+   '<span class="pnum">'+p.n+'</span>'+
+   '<span class="ptag">'+p.t+'</span></button>';
+ });
+ html+='</div>';
+ cardEl.innerHTML=html;
+ cardEl.querySelectorAll(".powercard").forEach(function(b){
+  b.onclick=function(){qInput.value=b.dataset.n;showNumber(b.dataset.n);suggEl.innerHTML="";};
+ });
+}
+showHome();
+
+var lastQ=null;
+function onType(){
+ var q=qInput.value.replace(/\D/g,"").slice(0,4);
+ if(qInput.value!==q)qInput.value=q;
+ if(q===lastQ)return;   // keyup+input double-fire guard
+ lastQ=q;
+ renderSuggest(q);
+ if(q.length===4)showNumber(q);
+ else if(!q)showHome();
+}
+/* input + keyup + paste/cut: kayak mobile webviews 'input' event modu/miss kare che */
+qInput.addEventListener("input",onType);
+qInput.addEventListener("keyup",onType);
+qInput.addEventListener("paste",function(){setTimeout(onType,0);});
+qInput.addEventListener("cut",function(){setTimeout(onType,0);});
+
+function doSearch(){
+ var q=qInput.value.replace(/\D/g,"");
+ if(!q){showHome();suggEl.innerHTML="";return;}
+ var s=q.padStart(4,"0");
+ qInput.value=s;lastQ=s;
+ showNumber(s);suggEl.innerHTML="";qInput.blur();
+}
+document.getElementById("sform").addEventListener("submit",function(ev){
+ ev.preventDefault();doSearch();
+});
+
+/* ---------- Text-to-Speech (transliteration-tuned for en-IN voices) ---------- */
+var ttsOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+var ttsVoice=null;
+function pickVoice(){
+ if(!ttsOK)return;
+ var vs=window.speechSynthesis.getVoices()||[];
+ var pref=["en-IN","hi-IN","en-GB","en-US","en"];
+ for(var i=0;i<pref.length;i++){
+  var v=vs.find(function(x){return x.lang&&x.lang.replace("_","-").toLowerCase().indexOf(pref[i].toLowerCase())===0;});
+  if(v){ttsVoice=v;return;}
+ }
+ if(vs.length)ttsVoice=vs[0];
+}
+if(ttsOK){
+ pickVoice();
+ window.speechSynthesis.onvoiceschanged=pickVoice;
+}
+/* Transliteration tweaks: romanized Gujarati -> phonetic spellings that
+   Indian-English TTS voices pronounce closer to natural Gujarati. */
+var TTS_MAP=[
+ [/\bche\b/g,"chhe"],[/\bnu\b/g,"noo"],[/\bthi\b/g,"thee"],[/\bane\b/g,"anay"],
+ [/\bke\b/g,"kay"],[/\bma\b/g,"maa"],[/\bpan\b/g,"pun"],[/\bje\b/g,"jay"],
+ [/\bto\b/g,"toh"],[/\bjo\b/g,"joh"],[/\bkahe\b/g,"kahay"],[/\brakh\b/g,"rukh"],
+ [/\bmate\b/g,"maatay"],[/\btame\b/g,"tamay"],[/\btara\b/g,"taaraa"],
+ [/\bmujab\b/g,"mujub"],[/\bsathe\b/g,"saathay"],[/\bvaat\b/g,"vaath"]
+];
+function ttsPrepare(s){
+ s=s.replace(/\*\*/g,"");
+ s=s.replace(/\b(\d{4})\b/g,function(_,d){return d.split("").join(" ");});
+ TTS_MAP.forEach(function(m){s=s.replace(m[0],m[1]);});
+ return s;
+}
+var speakingBtn=null;
+function speakText(text,btn){
+ var synth=window.speechSynthesis;
+ if(speakingBtn===btn&&synth.speaking){synth.cancel();btn.classList.remove("speaking");speakingBtn=null;return;}
+ synth.cancel();
+ if(speakingBtn)speakingBtn.classList.remove("speaking");
+ var u=new SpeechSynthesisUtterance(ttsPrepare(text));
+ if(ttsVoice)u.voice=ttsVoice;
+ u.rate=0.9;u.pitch=1;
+ u.onend=u.onerror=function(){btn.classList.remove("speaking");if(speakingBtn===btn)speakingBtn=null;};
+ btn.classList.add("speaking");speakingBtn=btn;
+ synth.speak(u);
+}
+
+/* ---------- Theme toggle (sun/moon) ---------- */
+var themeBtn=document.getElementById("themeBtn");
+function getPref(){try{return localStorage.getItem("angeltheme");}catch(_e){return null;}}
+function setPref(v){try{localStorage.setItem("angeltheme",v);}catch(_e){}}
+function applyTheme(t){
+ document.body.classList.toggle("light",t==="light");
+ themeBtn.textContent=t==="light"?"🌙":"☀️";
+ var meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=t==="light"?"#fdf8ec":"#0b0d2a";
+}
+var saved=getPref();
+if(!saved&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)saved="light";
+applyTheme(saved==="light"?"light":"dark");
+themeBtn.onclick=function(){
+ var next=document.body.classList.contains("light")?"dark":"light";
+ applyTheme(next);setPref(next);
+};
+
+/* ---------- Twinkling drifting stars ---------- */
+(function(){
+ var cv=document.getElementById("stars"),ctx=cv.getContext("2d"),stars=[],W,H;
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function resize(){
+  W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;
+  var count=Math.min(140,Math.floor(W*H/9000));
+  stars=[];
+  for(var i=0;i<count;i++){
+   stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.4,
+    p:Math.random()*Math.PI*2,tw:Math.random()*.015+.004,
+    dx:(Math.random()-.5)*.06,dy:(Math.random()-.5)*.04});
+  }
+ }
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+  var light=document.body.classList.contains("light");
+  for(var i=0;i<stars.length;i++){
+   var s=stars[i];
+   s.p+=s.tw;s.x+=s.dx;s.y+=s.dy;
+   if(s.x<-2)s.x=W+2;if(s.x>W+2)s.x=-2;
+   if(s.y<-2)s.y=H+2;if(s.y>H+2)s.y=-2;
+   var a=.25+.55*Math.abs(Math.sin(s.p));
+   ctx.beginPath();
+   ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+   ctx.fillStyle=light?"rgba(160,120,20,"+(a*.5)+")":"rgba(255,244,214,"+a+")";
+   ctx.fill();
+  }
+  if(!reduced)requestAnimationFrame(draw);
+ }
+ window.addEventListener("resize",function(){resize();if(reduced)draw();});
+ resize();
+ if(reduced){draw();}else{requestAnimationFrame(draw);}
+})();
+</script>
+</body>
+</html>
