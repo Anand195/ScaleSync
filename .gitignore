@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# impeccable review artifacts (screenshots regenerated each run)
+.impeccable/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

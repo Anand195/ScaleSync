@@ -2,50 +2,45 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import { AlertCircle } from "lucide-react";
 import { registerUser } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { AuthShell } from "@/components/auth-shell";
 
 export default function RegisterPage() {
   const [state, action, pending] = useActionState(registerUser, undefined);
 
   return (
-    <main className="mx-auto max-w-sm px-6 py-20">
-      <h1 className="text-2xl font-bold text-brand-orange">Create account</h1>
-
-      <form action={action} className="mt-6 space-y-4">
-        <input
-          name="name"
-          placeholder="Full name"
-          required
-          className="w-full rounded-lg border border-brand-border bg-transparent px-3 py-2"
-        />
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          required
-          className="w-full rounded-lg border border-brand-border bg-transparent px-3 py-2"
-        />
-        <input
+    <AuthShell title="Create your account">
+      <form action={action} className="mt-8 space-y-4">
+        <Field label="Full name" name="name" autoComplete="name" required />
+        <Field label="Email" name="email" type="email" autoComplete="email" required />
+        <Field
+          label="Password"
           name="password"
           type="password"
-          placeholder="Password"
-          required
+          autoComplete="new-password"
           minLength={8}
-          className="w-full rounded-lg border border-brand-border bg-transparent px-3 py-2"
+          required
         />
-        {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
-        <Button type="submit" disabled={pending} className="w-full">
-          {pending ? "Creating…" : "Create account"}
+        {state?.error && (
+          <p className="flex items-center gap-2 text-sm text-red-400">
+            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+            {state.error}
+          </p>
+        )}
+        <Button type="submit" pending={pending} className="w-full">
+          Create account
         </Button>
       </form>
 
       <p className="mt-6 text-sm text-brand-muted">
         Already have an account?{" "}
-        <Link href="/login" className="text-brand-orange">
+        <Link href="/login" className="font-medium text-brand-orange">
           Sign in
         </Link>
       </p>
-    </main>
+    </AuthShell>
   );
 }

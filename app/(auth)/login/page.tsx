@@ -2,43 +2,43 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
+import { AlertCircle } from "lucide-react";
 import { loginWithCredentials } from "@/app/actions/auth";
 import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { AuthShell } from "@/components/auth-shell";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(loginWithCredentials, undefined);
 
   return (
-    <main className="mx-auto max-w-sm px-6 py-20">
-      <h1 className="text-2xl font-bold text-brand-orange">Sign in</h1>
-
-      <form action={action} className="mt-6 space-y-4">
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          required
-          className="w-full rounded-lg border border-brand-border bg-transparent px-3 py-2"
-        />
-        <input
+    <AuthShell title="Sign in">
+      <form action={action} className="mt-8 space-y-4">
+        <Field label="Email" name="email" type="email" autoComplete="email" required />
+        <Field
+          label="Password"
           name="password"
           type="password"
-          placeholder="Password"
+          autoComplete="current-password"
           required
-          className="w-full rounded-lg border border-brand-border bg-transparent px-3 py-2"
         />
-        {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
-        <Button type="submit" disabled={pending} className="w-full">
-          {pending ? "Signing in…" : "Sign in"}
+        {state?.error && (
+          <p className="flex items-center gap-2 text-sm text-red-400">
+            <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+            {state.error}
+          </p>
+        )}
+        <Button type="submit" pending={pending} className="w-full">
+          Sign in
         </Button>
       </form>
 
       <p className="mt-6 text-sm text-brand-muted">
         No account?{" "}
-        <Link href="/register" className="text-brand-orange">
+        <Link href="/register" className="font-medium text-brand-orange">
           Register
         </Link>
       </p>
-    </main>
+    </AuthShell>
   );
 }

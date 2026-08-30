@@ -1,40 +1,60 @@
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { Card } from "@/components/ui/card";
 
 export default async function AdminOverviewPage() {
-  const [courseCount, userCount, collegeCount] = await Promise.all([
+  const [courseCount, userCount, collegeCount, recentEnrollments] = await Promise.all([
     prisma.course.count(),
     prisma.user.count(),
     prisma.college.count(),
+    prisma.enrollment.findMany({
+      orderBy: { enrolledAt: "desc" },
+      take: 5,
+      include: { user: true, course: true },
+    }),
   ]);
 
+  const stats = [
+    { label: "Courses", value: courseCount },
+    { label: "Users", value: userCount },
+    { label: "Colleges", value: collegeCount },
+  ];
+
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="text-2xl font-bold">Admin</h1>
+    <main>
+      <h1 className="text-2xl font-bold">Overview</h1>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
-          <p className="text-sm text-brand-muted">Courses</p>
-          <p className="text-2xl font-bold">{courseCount}</p>
-        </Card>
-        <Card>
-          <p className="text-sm text-brand-muted">Users</p>
-          <p className="text-2xl font-bold">{userCount}</p>
-        </Card>
-        <Card>
-          <p className="text-sm text-brand-muted">Colleges</p>
-          <p className="text-2xl font-bold">{collegeCount}</p>
-        </Card>
+      <dl className="mt-6 grid grid-cols-3 gap-6 border-y border-brand-border py-6">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <dt className="text-xs font-semibold tracking-wide text-brand-muted uppercase">
+              {stat.label}
+            </dt>
+            <dd className="mt-1 text-3xl font-bold">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h2 className="mt-10 text-sm font-semibold tracking-wide text-brand-muted uppercase">
+        Recent enrollments
+      </h2>
+      <div className="mt-4 divide-y divide-brand-border border-b border-brand-border">
+        {recentEnrollments.length === 0 && (
+          <p className="py-6 text-brand-muted">No enrollments yet.</p>
+        )}
+        {recentEnrollments.map((enrollment) => (
+          <div key={enrollment.id} className="flex items-center justify-between py-3 text-sm">
+            <div>
+              <p className="font-medium">{enrollment.user.name ?? enrollment.user.email}</p>
+              <p className="text-brand-muted">{enrollment.course.title}</p>
+            </div>
+            <p className="text-brand-muted">
+              {enrollment.enrolledAt.toLocaleDateString("en-IN", {
+                month: "short",
+                day: "numeric",
+              })}
+            </p>
+          </div>
+        ))}
       </div>
-
-      <p className="mt-8 text-sm text-brand-muted">
-        Course, college and cohort management UI lands in the next phase.{" "}
-        <Link href="/courses" className="text-brand-orange">
-          View public catalog
-        </Link>
-        .
-      </p>
     </main>
   );
 }

@@ -1,35 +1,26 @@
 import Link from "next/link";
 import { auth, signOut } from "@/auth";
+import { LogoMark } from "@/components/logo-mark";
+import { HeaderNav } from "@/components/header-nav";
 
 export async function SiteHeader() {
   const session = await auth();
 
+  async function signOutAction() {
+    "use server";
+    await signOut({ redirectTo: "/" });
+  }
+
   return (
-    <header className="flex items-center justify-between border-b-2 border-brand-orange bg-brand-navy-dark px-8 py-4">
-      <Link href="/" className="text-lg font-extrabold text-brand-orange">
-        ⚡ ScaleSync
-      </Link>
-      <nav className="flex items-center gap-6 text-sm">
-        <Link href="/courses">Courses</Link>
-        {session?.user ? (
-          <>
-            <Link href="/dashboard">Dashboard</Link>
-            {session.user.role === "ADMIN" && <Link href="/admin">Admin</Link>}
-            <form
-              action={async () => {
-                "use server";
-                await signOut({ redirectTo: "/" });
-              }}
-            >
-              <button type="submit" className="text-brand-muted hover:text-white">
-                Sign out
-              </button>
-            </form>
-          </>
-        ) : (
-          <Link href="/login">Sign in</Link>
-        )}
-      </nav>
+    <header className="sticky top-0 z-10 border-b border-brand-border bg-brand-navy-deep/95 backdrop-blur">
+      <div className="relative mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
+          <LogoMark className="size-6" />
+          <span className="text-base font-bold tracking-tight">ScaleSync</span>
+        </Link>
+
+        <HeaderNav session={session} signOutAction={signOutAction} />
+      </div>
     </header>
   );
 }
